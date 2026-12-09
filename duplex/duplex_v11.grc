@@ -1,0 +1,830 @@
+options:
+  parameters: {author: '', catch_exceptions: 'True', category: '[GRC Hier Blocks]', cmake_opt: '', comment: '', copyright: '', description: '', gen_cmake: 'On', gen_linking: dynamic, generate_options: qt_gui, hier_block_src_path: '.:', id: mpsk_stage6, max_nouts: '0', output_language: python, placement: '(0,0)', qt_qss_theme: '', realtime_scheduling: '', run: 'True', run_command: '{python} -u {filename}', run_options: prompt, sizing_mode: fixed, thread_safe_setters: '', title: mpsk_stage6.grc, window_size: '(1000,1000)'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 24.0]
+    rotation: 0
+    state: enabled
+blocks:
+- name: arity
+  id: variable
+  parameters: {comment: '', value: '4'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1920, 256.0]
+    rotation: 0
+    state: enabled
+- name: delay
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: '1,0,1,1', label: Delay, min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0', step: '1', stop: '200', value: '50', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [360, 280.0]
+    rotation: 0
+    state: enabled
+- name: eq_gain
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: 'controls@1: 0,1,1,1', label: 'Equalizer: rate', min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0.0', step: '0.001', stop: '0.1', value: '0.01', widget: slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [656, 176.0]
+    rotation: 0
+    state: enabled
+- name: excess_bw
+  id: variable
+  parameters: {comment: Set Bandwidth, value: '0.35'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2072, 352.0]
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: '', label: '', min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: 433e6, step: 100e3, stop: 533e6, value: 433e6, widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [992, 24.0]
+    rotation: 0
+    state: true
+- name: freq_offset
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: 'controls@0: 0,1,1,1', label: Frequency Offset, min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '-0.1', step: '0.001', stop: '0.1', value: '0', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 456.0]
+    rotation: 0
+    state: enabled
+- name: if_gain
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: '', label: IF gain, min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0', step: '1', stop: '50', value: '40', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [696, 24.0]
+    rotation: 0
+    state: true
+- name: message_file
+  id: variable
+  parameters: {comment: '', value: 'os.path.join(os.path.expanduser(''~''), ''Documents'', ''data'', ''message.bin'')'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1600, 352.0]
+    rotation: 0
+    state: enabled
+- name: nfilts
+  id: variable
+  parameters: {comment: '', value: '32'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1848, 256.0]
+    rotation: 0
+    state: enabled
+- name: node_id
+  id: variable
+  parameters: {comment: '', value: '13'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2272, 356.0]
+    rotation: 0
+    state: enabled
+- name: noise_volt
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: 'controls@0: 0,0,1,1', label: Noise Voltage, min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0', step: '0.01', stop: '1', value: '0.0001', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 120.0]
+    rotation: 0
+    state: enabled
+- name: packet_len
+  id: variable
+  parameters: {comment: '', value: os.path.getsize(message_file)}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1680, 424.0]
+    rotation: 0
+    state: enabled
+- name: phase_bw
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: 'controls@1: 0,2,1,1', label: 'Phase: Bandwidth', min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0.0', step: '0.01', stop: '1.0', value: 6.28/100.0, widget: slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [472, 320.0]
+    rotation: 0
+    state: enabled
+- name: preamble
+  id: variable
+  parameters: {comment: '', value: '[83, 89, 78, 67]'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1776, 424.0]
+    rotation: 0
+    state: enabled
+- name: qpsk
+  id: variable_constellation_rect
+  parameters: {comment: '', const_points: '[0.707+0.707j, -0.707+0.707j, -0.707-0.707j, 0.707-0.707j]', imag_sect: '2', precision: '8', real_sect: '2', rot_sym: '4', soft_dec_lut: None, sym_map: '[0, 1, 2, 3]', w_imag_sect: '1', w_real_sect: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 268.0]
+    rotation: 0
+    state: enabled
+- name: rf_gain
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: '', label: RF gain, min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0', step: '1', stop: '60', value: '60', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [464, 24.0]
+    rotation: 0
+    state: true
+- name: rf_gain_0
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: '', label: RF gain, min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0', step: '1', stop: '60', value: '60', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [584, 24.0]
+    rotation: 0
+    state: true
+- name: rf_gain_sink
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: '', label: RF gain sink, min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0', step: '1', stop: '60', value: '10', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [344, 24.0]
+    rotation: 0
+    state: true
+- name: rrc_taps
+  id: variable
+  parameters: {comment: '', value: 'firdes.root_raised_cosine(nfilts, nfilts, 1.0/float(sps), 0.35, 11*sps*nfilts)'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1776, 352.0]
+    rotation: 0
+    state: enabled
+- name: rx_freq
+  id: variable
+  parameters: {comment: Set rx frequency, value: '432000000'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2176, 256.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters: {comment: '', value: '2000000'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2272, 256.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate_blade
+  id: variable
+  parameters: {comment: '', value: '2000000'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1936, 352.0]
+    rotation: 0
+    state: enabled
+- name: sps
+  id: variable
+  parameters: {comment: Samples Per Symbol, value: '4'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1776, 256.0]
+    rotation: 0
+    state: enabled
+- name: taps
+  id: variable
+  parameters: {comment: '', value: '[1.0, 0.25-0.25j, 0.50 + 0.10j, -0.3 + 0.2j]'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1992, 256.0]
+    rotation: 0
+    state: enabled
+- name: time_offset
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: 'controls@0: 0,2,1,1', label: Timing Offset, min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0.999', step: '0.0001', stop: '1.001', value: '1.00', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 600.0]
+    rotation: 0
+    state: enabled
+- name: timing_loop_bw
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: 'controls@1: 0,0,1,1', label: 'Time: BW', min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0.0', step: '0.01', stop: '0.2', value: 6.28/100.0, widget: slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [512, 176.0]
+    rotation: 0
+    state: enabled
+- name: tx_freq
+  id: variable
+  parameters: {comment: Set tx frequency, value: '432000000'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2176, 352.0]
+    rotation: 0
+    state: enabled
+- name: variable_adaptive_algorithm_0
+  id: variable_adaptive_algorithm
+  parameters: {comment: '', cons: qpsk, delta: '10.0', ffactor: '0.99', modulus: '4', step_size: '.0001', type: cma}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [344, 168.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_0
+  id: blocks_file_sink
+  parameters: {affinity: '', alias: '', append: 'True', comment: '', file: /home/thisarahettige/Documents/data/received.bin, type: byte, unbuffered: 'True', vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2608, 448.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_source_0
+  id: blocks_file_source
+  parameters: {affinity: '', alias: '', begin_tag: pmt.PMT_NIL, comment: '', file: /home/thisarahettige/message.txt, length: '0', maxoutbuf: '0', minoutbuf: '0', offset: '0', repeat: 'True', type: byte, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [960, 744.0]
+    rotation: 0
+    state: disabled
+- name: blocks_file_source_0_0
+  id: blocks_file_source
+  parameters: {affinity: '', alias: '', begin_tag: pmt.PMT_NIL, comment: '', file: message_file, length: '0', maxoutbuf: '0', minoutbuf: '0', offset: '0', repeat: 'True', type: byte, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1664, 1344.0]
+    rotation: 0
+    state: disabled
+- name: blocks_multiply_const_vxx_0
+  id: blocks_multiply_const_vxx
+  parameters: {affinity: '', alias: '', comment: '', const: '0.5', maxoutbuf: '0', minoutbuf: '0', type: complex, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2704, 984.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_0
+  id: blocks_repack_bits_bb
+  parameters: {affinity: '', alias: '', align_output: 'False', comment: '', endianness: gr.GR_MSB_FIRST, k: '1', l: '8', len_tag_key: '""', maxoutbuf: '0', minoutbuf: '0'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2416, 456.0]
+    rotation: 0
+    state: disabled
+- name: blocks_stream_mux_0
+  id: blocks_stream_mux
+  parameters: {affinity: '', alias: '', comment: '', lengths: '[4, packet_len]', maxoutbuf: '0', minoutbuf: '0', num_inputs: '2', type: byte, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1216, 696.0]
+    rotation: 0
+    state: disabled
+- name: blocks_stream_mux_0_0
+  id: blocks_stream_mux
+  parameters: {affinity: '', alias: '', comment: '', lengths: '[4, packet_len+3]', maxoutbuf: '0', minoutbuf: '0', num_inputs: '2', type: byte, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2136, 1312.0]
+    rotation: 0
+    state: disabled
+- name: blocks_throttle2_0
+  id: blocks_throttle2
+  parameters: {affinity: '', alias: '', comment: '', ignoretag: 'True', limit: auto, maximum: '0.1', maxoutbuf: '0', minoutbuf: '0', samples_per_second: samp_rate, type: complex, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1400, 808.0]
+    rotation: 0
+    state: disabled
+- name: blocks_throttle2_0_0
+  id: blocks_throttle2
+  parameters: {affinity: '', alias: '', comment: '', ignoretag: 'True', limit: auto, maximum: '0.1', maxoutbuf: '0', minoutbuf: '0', samples_per_second: samp_rate, type: complex, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2784, 1128.0]
+    rotation: 0
+    state: disabled
+- name: blocks_unpack_k_bits_bb_0
+  id: blocks_unpack_k_bits_bb
+  parameters: {affinity: '', alias: '', comment: unpack 2 bits per symbol into bits, k: '2', maxoutbuf: '0', minoutbuf: '0'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2128, 680.0]
+    rotation: 180
+    state: enabled
+- name: blocks_vector_source_x_0
+  id: blocks_vector_source_x
+  parameters: {affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', repeat: 'True', tags: '[]', type: byte, vector: preamble, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [968, 624.0]
+    rotation: 0
+    state: disabled
+- name: blocks_vector_source_x_0_0
+  id: blocks_vector_source_x
+  parameters: {affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', repeat: 'True', tags: '[]', type: byte, vector: preamble, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1888, 1240.0]
+    rotation: 0
+    state: disabled
+- name: controls
+  id: qtgui_tab_widget
+  parameters: {alias: '', comment: '', gui_hint: '0,0,1,2', label0: Channel, label1: Receiver, label10: Tab 10, label11: Tab 11, label12: Tab 12, label13: Tab 13, label14: Tab 14, label15: Tab 15, label16: Tab 16, label17: Tab 17, label18: Tab 18, label19: Tab 19, label2: Tab 2, label3: Tab 3, label4: Tab 4, label5: Tab 5, label6: Tab 6, label7: Tab 7, label8: Tab 8, label9: Tab 9, num_tabs: '2'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 752.0]
+    rotation: 0
+    state: enabled
+- name: digital_constellation_decoder_cb_0
+  id: digital_constellation_decoder_cb
+  parameters: {affinity: '', alias: '', comment: "Decode a constellation's points from \na complex space to index of constellation \nsymbol based on the map of the  object.", constellation: qpsk, maxoutbuf: '0', minoutbuf: '0'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2776, 600.0]
+    rotation: 180
+    state: enabled
+- name: digital_constellation_modulator_0
+  id: digital_constellation_modulator
+  parameters: {affinity: '', alias: '', comment: Modulation block, constellation: qpsk, differential: 'True', excess_bw: excess_bw, log: 'False', maxoutbuf: '0', minoutbuf: '0', samples_per_symbol: sps, truncate: 'False', verbose: 'False'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1360, 616.0]
+    rotation: 0
+    state: disabled
+- name: digital_constellation_modulator_0_0
+  id: digital_constellation_modulator
+  parameters: {affinity: '', alias: '', comment: Modulation block, constellation: qpsk, differential: 'True', excess_bw: excess_bw, log: 'False', maxoutbuf: '0', minoutbuf: '0', samples_per_symbol: sps, truncate: 'False', verbose: 'False'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2432, 976.0]
+    rotation: 0
+    state: enabled
+- name: digital_correlate_access_code_tag_xx_0
+  id: digital_correlate_access_code_tag_xx
+  parameters: {access_code: '01010011010110010100111001000011', affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', tagname: '"packet_len"', threshold: '2', type: byte}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2048, 488.0]
+    rotation: 0
+    state: enabled
+- name: digital_costas_loop_cc_0
+  id: digital_costas_loop_cc
+  parameters: {affinity: '', alias: '', comment: Phase and Fine Frequency Correction, maxoutbuf: '0', minoutbuf: '0', order: arity, use_snr: 'False', w: phase_bw}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3096, 528.0]
+    rotation: 180
+    state: enabled
+- name: digital_diff_decoder_bb_0
+  id: digital_diff_decoder_bb
+  parameters: {affinity: '', alias: '', coding: digital.DIFF_DIFFERENTIAL, comment: "translate the differential coded symbols\n back to their original symbols", maxoutbuf: '0', minoutbuf: '0', modulus: '4'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2560, 648.0]
+    rotation: 180
+    state: enabled
+- name: digital_linear_equalizer_0
+  id: digital_linear_equalizer
+  parameters: {adapt_after_training: 'True', affinity: '', alg: variable_adaptive_algorithm_0, alias: '', comment: "Multipath compensation \n(CMA Equalizer)", maxoutbuf: '0', minoutbuf: '0', num_taps: '15', sps: '2', training_sequence: '[ ]', training_start_tag: corr_est}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3104, 256.0]
+    rotation: 0
+    state: enabled
+- name: digital_map_bb_0
+  id: digital_map_bb
+  parameters: {affinity: '', alias: '', comment: "convert the symbols \nfrom the differential decoder to the \noriginal symbols we transmitted.", map: '[0,1,2,3]', maxoutbuf: '0', minoutbuf: '0'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2384, 688.0]
+    rotation: 180
+    state: enabled
+- name: digital_pfb_clock_sync_xxx_0
+  id: digital_pfb_clock_sync_xxx
+  parameters: {affinity: '', alias: '', comment: Timing  synchronization, filter_size: nfilts, init_phase: nfilts/2, loop_bw: timing_loop_bw, max_dev: '1.5', maxoutbuf: '0', minoutbuf: '0', osps: '2', sps: sps, taps: rrc_taps, type: ccf}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2800, 268.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_0
+  id: epy_block
+  parameters: {_source_code: "import numpy as np\nfrom gnuradio import gr\nimport pmt\n\n\nclass blk(gr.basic_block):\n    \"\"\"Frame Extractor: outputs only the payload bits that follow a tag,\n    dropping everything else (preamble bits, inter-frame junk).\n    The tagged bit itself is treated as the FIRST payload bit.\"\"\"\n\n    def __init__(self, tag_key='packet_len', payload_len=88, skip_after_tag=0):\n        gr.basic_block.__init__(\n            self,\n            name='Frame Extractor',\n            in_sig=[np.uint8],\n            out_sig=[np.uint8],\n        )\n        self.tag_key = tag_key\n        self.payload_len = int(payload_len)\n        self.skip_after_tag = int(skip_after_tag)\n        self.collecting = False\n        self.skip_remaining = 0\n        self.count = 0\n\n    def general_work(self, input_items, output_items):\n        in0 = input_items[0]\n        out = output_items[0]\n        nin = len(in0)\n        max_out = len(out)\n\n        tags = self.get_tags_in_window(0, 0, nin, pmt.intern(self.tag_key))\n        tag_offsets = set(int(t.offset) for t in tags)\n        base = int(self.nitems_read(0))\n\n        iidx = 0\n        oidx = 0\n        while iidx < nin and oidx < max_out:\n            abs_off = base + iidx\n            if not self.collecting and self.skip_remaining == 0:\n                if abs_off in tag_offsets:\n                    self.collecting = True\n                    self.skip_remaining = self.skip_after_tag\n                    self.count = 0\n                    continue  # re-check this same bit now under the new state\n                iidx += 1\n            elif self.skip_remaining > 0:\n                self.skip_remaining -= 1\n                iidx += 1\n            else:\n                out[oidx] = int(in0[iidx])\n                oidx += 1\n                iidx += 1\n                self.count += 1\n                if self.count >= self.payload_len:\n                    self.collecting = False\n\n        self.consume(0, iidx)\n        return oidx\n\n", affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', payload_len: 8*(packet_len+1), skip_after_tag: '0', tag_key: '"packet_len"'}
+  states:
+    _io_cache: '(''Frame Extractor'', ''blk'', [(''tag_key'', "''packet_len''"), (''payload_len'', ''88''), (''skip_after_tag'', ''0'')], [(''0'', ''byte'', 1)], [(''0'', ''byte'', 1)], ''Frame Extractor: outputs only the payload bits that follow a tag,\n    dropping everything else (preamble bits, inter-frame junk).\n    The tagged bit itself is treated as the FIRST payload bit.'', [''payload_len'', ''skip_after_tag'', ''tag_key''])'
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2288, 552.0]
+    rotation: 0
+    state: disabled
+- name: epy_block_0_0
+  id: epy_block
+  parameters: {_source_code: "import numpy as np\nfrom gnuradio import gr\n\n\nclass blk(gr.basic_block):\n    \"\"\"CRC Appender (TX side): reads fixed-size chunks of packet_len bytes\n    from the input byte stream, computes a CRC-8 over each chunk, and\n    outputs chunk + 1 CRC byte (packet_len + 1 bytes total).\"\"\"\n\n    def __init__(self, packet_len=11):\n        gr.basic_block.__init__(\n            self,\n            name='CRC Appender',\n            in_sig=[np.uint8],\n            out_sig=[np.uint8],\n        )\n        self.packet_len = int(packet_len)\n        self.in_buffer = bytearray()\n        self.out_queue = bytearray()\n\n    @staticmethod\n    def crc8(data):\n        crc = 0\n        for byte in data:\n            crc ^= byte\n            for _ in range(8):\n                if crc & 0x80:\n                    crc = ((crc << 1) ^ 0x07) & 0xFF\n                else:\n                    crc = (crc << 1) & 0xFF\n        return crc\n\n    def general_work(self, input_items, output_items):\n        in0 = input_items[0]\n        out = output_items[0]\n        nin = len(in0)\n        max_out = len(out)\n\n        for i in range(nin):\n            self.in_buffer.append(int(in0[i]))\n        self.consume(0, nin)\n\n        while len(self.in_buffer) >= self.packet_len:\n            chunk = bytes(self.in_buffer[:self.packet_len])\n            del self.in_buffer[:self.packet_len]\n            crc = self.crc8(chunk)\n            self.out_queue.extend(chunk)\n            self.out_queue.append(crc)\n\n        n_emit = min(max_out, len(self.out_queue))\n        for i in range(n_emit):\n            out[i] = self.out_queue[i]\n        del self.out_queue[:n_emit]\n\n        return n_emit\n", affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', packet_len: packet_len}
+  states:
+    _io_cache: '(''CRC Appender'', ''blk'', [(''packet_len'', ''11'')], [(''0'', ''byte'', 1)], [(''0'', ''byte'', 1)], ''CRC Appender (TX side): reads fixed-size chunks of packet_len bytes\n    from the input byte stream, computes a CRC-8 over each chunk, and\n    outputs chunk + 1 CRC byte (packet_len + 1 bytes total).'', [''packet_len''])'
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1928, 1376.0]
+    rotation: 0
+    state: disabled
+- name: epy_block_1
+  id: epy_block
+  parameters: {_source_code: "import numpy as np\nfrom gnuradio import gr\n\n\nclass blk(gr.basic_block):\n    \"\"\"CRC Checker (RX side): reads fixed-size chunks of packet_len + 1\n    bytes (payload + CRC byte), verifies CRC-8, and outputs only the\n    packet_len payload bytes if valid. Corrupted chunks are dropped\n    silently -- nothing is output for them.\"\"\"\n\n    def __init__(self, packet_len=11):\n        gr.basic_block.__init__(\n            self,\n            name='CRC Checker',\n            in_sig=[np.uint8],\n            out_sig=[np.uint8],\n        )\n        self.packet_len = int(packet_len)\n        self.chunk_len = self.packet_len + 1\n        self.in_buffer = bytearray()\n        self.out_queue = bytearray()\n\n    @staticmethod\n    def crc8(data):\n        crc = 0\n        for byte in data:\n            crc ^= byte\n            for _ in range(8):\n                if crc & 0x80:\n                    crc = ((crc << 1) ^ 0x07) & 0xFF\n                else:\n                    crc = (crc << 1) & 0xFF\n        return crc\n\n    def general_work(self, input_items, output_items):\n        in0 = input_items[0]\n        out = output_items[0]\n        nin = len(in0)\n        max_out = len(out)\n\n        for i in range(nin):\n            self.in_buffer.append(int(in0[i]))\n        self.consume(0, nin)\n\n        while len(self.in_buffer) >= self.chunk_len:\n            chunk = bytes(self.in_buffer[:self.chunk_len])\n            del self.in_buffer[:self.chunk_len]\n            payload = chunk[:-1]\n            received_crc = chunk[-1]\n            if self.crc8(payload) == received_crc:\n                self.out_queue.extend(payload)\n            # else: corrupted frame, dropped silently\n\n        n_emit = min(max_out, len(self.out_queue))\n        for i in range(n_emit):\n            out[i] = self.out_queue[i]\n        del self.out_queue[:n_emit]\n\n        return n_emit\n\n", affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', packet_len: packet_len}
+  states:
+    _io_cache: '(''CRC Checker'', ''blk'', [(''packet_len'', ''11'')], [(''0'', ''byte'', 1)], [(''0'', ''byte'', 1)], ''CRC Checker (RX side): reads fixed-size chunks of packet_len + 1\n    bytes (payload + CRC byte), verifies CRC-8, and outputs only the\n    packet_len payload bytes if valid. Corrupted chunks are dropped\n    silently -- nothing is output for them.'', [''packet_len''])'
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2600, 528.0]
+    rotation: 0
+    state: disabled
+- name: epy_block_1_0
+  id: epy_block
+  parameters: {_source_code: "import numpy as np\nimport pmt\nfrom gnuradio import gr\nimport os\nimport math\nimport time\nimport threading\nfrom collections import deque\n\nBROADCAST_ID = 255\n\n\nclass blk(gr.basic_block):\n    \"\"\"Live Message Framer (TX) - 4-node TDMA.\n\n    Parameters\n      file_path         file the chat app writes (message.bin)\n      chunk_size        payload bytes per frame, 1..255\n      node_id           this node's ID (A=10, B=11, C=12, D=13)\n      dest_id           FALLBACK destination, only used when the file is not a\n                        chat-app envelope (b'SDRC'...). Normally irrelevant:\n                        the chat app puts the real destination in the file.\n      node_slot         -1 = automatic (node_id - base_id), or 0..num_slots-1\n      num_slots         slots in one TDMA cycle (4)\n      slot_duration     seconds per slot\n      guard             seconds of silence at each end of a slot\n      base_id           lowest node ID in the network (10)\n      num_nodes         nodes in the network (4). A broadcast waits for an ACK\n                        from every one of them except this node.\n      bcast_max_cycles  give up on an un-ACKed broadcast after this many of\n                        our own slots (0 = never give up)\n\n    Only this node's slot ever produces output; outside it the block emits\n    nothing. Needs NTP-synced clocks on all laptops.\n    \"\"\"\n\n    PREAMBLE = bytes([83, 89, 78, 67])\n    WARMUP = bytes([0xAA, 0xAA, 0xAA, 0xAA])\n    MAX_ACK_QUEUE = 32\n    # Every slot starts with a pseudo-random lead-in so each receiver's FLL / timing loop /\n    # equalizer / Costas loop can lock on THIS transmitter before the first real frame.\n    # (A 0xAA pattern is a pure tone and mis-trains the equalizer, so it is not used.)\n    # Seed 7 was checked: no 32-bit window of it is within 6 bit errors of the SYNC code.\n    LEADIN = np.random.RandomState(7).bytes(2048)      # 2048 bytes = 8192 symbols = 16 ms\n    ACK_REPEATS = 60          # each ACK is sent up to this many times per slot (covers the whole slot) ...\n    ACK_EVERY = 8             # ... once every 8 frames (~17 ms), so copies cover most of the slot\n\n    def __init__(self, file_path='/home/thisarahettige/Documents/data/message.bin',\n                 chunk_size=255, node_id=10, dest_id=255,\n                 node_slot=-1, num_slots=4, slot_duration=1.0, guard=0.05,\n                 base_id=10, num_nodes=4, bcast_max_cycles=15):\n        gr.basic_block.__init__(\n            self,\n            name='Live Message Framer',\n            in_sig=[],\n            out_sig=[np.uint8],\n        )\n        self.message_port_register_in(pmt.intern(\"send_ack\"))\n        self.set_msg_handler(pmt.intern(\"send_ack\"), self.generate_ack_frame)\n\n        self.message_port_register_in(pmt.intern(\"rx_ack\"))\n        self.set_msg_handler(pmt.intern(\"rx_ack\"), self.handle_received_ack)\n\n        self.file_path = file_path\n        self.chunk_size = int(chunk_size)\n        self.node_id = int(node_id)\n        self.dest_id = int(dest_id)\n        self.base_id = int(base_id)\n        self.num_nodes = int(num_nodes)\n        self.num_slots = int(num_slots)\n        self.slot_duration = float(slot_duration)\n        self.guard = float(guard)\n        self.bcast_max_cycles = int(bcast_max_cycles)\n\n        assert 1 <= self.chunk_size <= 255, \"chunk_size must be 1..255 (length field is one byte)\"\n        assert 0 <= self.dest_id <= 255, \"dest_id must be 0..255\"\n        assert self.num_slots >= 1, \"num_slots must be >= 1\"\n        assert 1 <= self.num_nodes <= self.num_slots, \\\n            \"num_nodes cannot exceed num_slots (every node needs its own slot)\"\n        assert self.base_id <= self.node_id < self.base_id + self.num_nodes, \\\n            \"node_id must be within base_id .. base_id+num_nodes-1\"\n        assert 2 * self.guard < self.slot_duration, \"guard too large for slot_duration\"\n\n        node_slot = int(node_slot)\n        if node_slot < 0:\n            node_slot = (self.node_id - self.base_id) % self.num_slots\n\
+      \        assert 0 <= node_slot < self.num_slots, \"node_slot must be -1 or 0..num_slots-1\"\n        self.node_slot = node_slot\n\n        self.peers = set(range(self.base_id, self.base_id + self.num_nodes)) - {self.node_id}\n\n        # State shared with the message-handler threads (guarded by the lock)\n        self._state_lock = threading.Lock()\n        self.seq_num = os.urandom(1)[0]   # random start: a restarted node is not mistaken for a duplicate\n        self.last_content = None\n        self.last_mtime = 0.0\n        try:   # whatever is already in message.bin was sent last session: do not resend it\n            with open(self.file_path, 'rb') as f:\n                st = os.fstat(f.fileno())\n                self.last_content = f.read(255 * self.chunk_size)\n            self.last_mtime = st.st_mtime\n        except Exception:\n            pass\n        self.is_acked = True              # True = nothing to send (idle)\n        self.cur_dest = self.dest_id\n        self.pending_acks = set()\n        self.tx_cycles = 0\n        self.drop_frames = False\n        self.ack_pending = deque()        # whole ACK frames waiting for our slot\n\n        # Touched only by general_work\n        self.cur = bytearray()            # frame currently being emitted\n        self.frames = deque()             # queued data frames\n        self.was_my_turn = False\n        self.slot_acks = []       # ACK frames being sent in the current slot\n        self.ack_rounds = 0       # how many more times to send them\n        self.frames_since_ack = 0 # frames sent since the last ACK copy\n        self.filler = self.LEADIN[:self.chunk_size]   # idle filler: pseudo-random, not 0xAA\n        self.byte_rate = 125000.0   # samp_rate / (sps*4): 1 byte = 4 QPSK symbols = 16 samples\n        self.lead = 2048            # bytes allowed ahead of real time (~16 ms)\n        self.slot_t0 = 0.0\n        self.sent = 0\n\n        # Progress report for the chat app (tx_status.txt) and who-am-I file (node_identity.txt)\n        self.cur_token = 0\n        folder = os.path.dirname(self.file_path) or '.'\n        self.status_path = os.path.join(folder, 'tx_status.txt')\n        self.identity_path = os.path.join(folder, 'node_identity.txt')\n        self._write_identity()\n\n        print(f\"[TX] Node {self.node_id}: slot {self.node_slot} of {self.num_slots}, \"\n              f\"slot {self.slot_duration:g}s, guard {self.guard:g}s, \"\n              f\"cycle {self.num_slots * self.slot_duration:g}s, peers {sorted(self.peers)}\")\n\n    # ---------- reports for the chat app ----------\n    def _write_file_atomic(self, path, text):\n        try:\n            tmp = path + '.tmp'\n            with open(tmp, 'w') as f:\n                f.write(text)\n            os.replace(tmp, path)\n        except Exception:\n            pass\n\n    def _write_identity(self):\n        self._write_file_atomic(self.identity_path, f\"{self.node_id} {self.node_slot} {os.getpid()}\\n\")\n\n    def _write_status(self, state, seq, token):\n        # state: SENDING / DELIVERED / FAILED; token identifies the message file version the app wrote\n        self._write_file_atomic(self.status_path, f\"{state} {seq} {token}\\n\")\n\n    # ---------- TDD gate ----------\n    def _my_turn(self, now):\n        fp = self.num_slots * self.slot_duration\n        pos = now % fp\n        start = self.node_slot * self.slot_duration + self.guard\n        end = (self.node_slot + 1) * self.slot_duration - self.guard\n        return start <= pos < end\n\n    # ---------- ACK handling ----------\n    @staticmethod\n    def _parse_pair(msg, default_src):\n        # New deframer sends (node, seq); a bare seq is still accepted.\n        if pmt.is_pair(msg):\n            return pmt.to_long(pmt.car(msg)), pmt.to_long(pmt.cdr(msg))\n        return default_src, pmt.to_long(msg)\n\n    def handle_received_ack(self, msg):\n        \"\"\"A peer ACKed something we sent.\"\"\"\n        try:\n            src, ack_seq = self._parse_pair(msg, self.cur_dest)\n            done = False\n            token = 0\n           \
+      \ with self._state_lock:\n                if self.is_acked or ack_seq != self.seq_num:\n                    return\n                self.pending_acks.discard(src)\n                if not self.pending_acks:\n                    self.is_acked = True\n                    self.drop_frames = True   # general_work drops stale frames itself\n                    token = self.cur_token    # read under the lock: always this message's token\n                    done = True\n            if done:\n                print(f\"[TX] Seq {ack_seq} acknowledged by all required nodes.\")\n                self._write_status(\"DELIVERED\", ack_seq, token)\n        except Exception:\n            pass\n\n    def generate_ack_frame(self, msg):\n        \"\"\"We received a data frame from `ack_dest`: queue an ACK for it.\"\"\"\n        try:\n            ack_dest, ack_seq = self._parse_pair(msg, self.dest_id)\n            header = bytes([0x02, self.node_id, ack_dest, ack_seq, 0, 0, 0])\n            frame = self.WARMUP + self.PREAMBLE + header + bytes([self.crc8(header)])\n            with self._state_lock:\n                if frame not in self.ack_pending:\n                    self.ack_pending.append(frame)\n                while len(self.ack_pending) > self.MAX_ACK_QUEUE:\n                    self.ack_pending.popleft()\n        except Exception:\n            pass\n\n    @staticmethod\n    def crc8(data):\n        crc = 0\n        for byte in data:\n            crc ^= byte\n            for _ in range(8):\n                if crc & 0x80:\n                    crc = ((crc << 1) ^ 0x07) & 0xFF\n                else:\n                    crc = (crc << 1) & 0xFF\n        return crc\n\n    @staticmethod\n    def _dest_from_envelope(content, default):\n        # Chat envelope: b'SDRC'(4) + type(1) + dest(1) + len(4) + payload\n        if len(content) >= 10 and content[:4] == b'SDRC':\n            return content[5]\n        return default\n\n    # ---------- message loading ----------\n    def _load_and_queue_next_cycle(self):\n        try:\n            # fstat on the open file: timestamp and content always belong to the same\n            # version (a separate stat() then open() could see two versions and send the\n            # same message twice under two sequence numbers -> duplicates at the receiver)\n            with open(self.file_path, 'rb') as f:\n                st = os.fstat(f.fileno())\n                content = f.read(255 * self.chunk_size)\n            current_mtime = st.st_mtime\n            token = st.st_mtime_ns\n        except Exception:\n            content = b''\n            current_mtime = 0.0\n            token = 0\n\n        new_msg = False\n        with self._state_lock:\n            if content != self.last_content or current_mtime != self.last_mtime:\n                self.last_content = content\n                self.last_mtime = current_mtime\n                if content:\n                    self.seq_num = (self.seq_num + 1) % 256\n                    self.cur_dest = self._dest_from_envelope(content, self.dest_id)\n                    if self.cur_dest == BROADCAST_ID:\n                        self.pending_acks = set(self.peers)\n                    else:\n                        self.pending_acks = {self.cur_dest}\n                    self.is_acked = False\n                    self.drop_frames = False\n                    self.tx_cycles = 0\n                    self.cur_token = token\n                    new_msg = True\n                else:\n                    # missing/empty file: nothing to send, just idle\n                    self.pending_acks = set()\n                    self.is_acked = True\n                    self.drop_frames = True\n            idle = self.is_acked\n            seq = self.seq_num\n            dest = self.cur_dest\n\n        if new_msg:\n            kind = \"BROADCAST\" if dest == BROADCAST_ID else f\"to node {dest}\"\n            print(f\"[TX] Loaded new file. Started transmitting Seq: {seq} ({kind})\")\n            self._write_status(\"SENDING\", seq, token)\n\n        if idle:\n            self.frames.append(self.filler)\
+      \   # idle filler keeps the link warm (pseudo-random)\n            return\n\n        content_len = len(content)\n        total_chunks = max(1, math.ceil(content_len / self.chunk_size))\n        for idx in range(min(total_chunks, 255)):\n            chunk = content[idx * self.chunk_size:(idx + 1) * self.chunk_size]\n            header = bytes([0x01, self.node_id, dest, seq, idx, total_chunks, len(chunk)])\n            crc = self.crc8(header + chunk)\n            self.frames.append(self.WARMUP + self.PREAMBLE + header + chunk + bytes([crc]))\n\n    def _on_slot_start(self):\n        gave_up = None\n        with self._state_lock:\n            if self.is_acked:\n                return\n            self.tx_cycles += 1\n            if (self.cur_dest == BROADCAST_ID and self.bcast_max_cycles > 0\n                    and self.tx_cycles > self.bcast_max_cycles):\n                gave_up = (self.seq_num, sorted(self.pending_acks))\n                self.pending_acks = set()\n                self.is_acked = True\n                self.drop_frames = True\n        if gave_up:\n            print(f\"[TX] Broadcast Seq {gave_up[0]}: giving up, no ACK from nodes {gave_up[1]}\")\n            self._write_status(\"FAILED\", gave_up[0], self.cur_token)\n\n    def _next_frame(self):\n        \"\"\"Next frame to send. This slot's ACKs go out right after the lead-in and then again\n        every ACK_EVERY frames for most of the slot, so they are as robust as the data frames.\"\"\"\n        with self._state_lock:\n            drop = self.drop_frames\n            self.drop_frames = False\n        if drop:\n            self.frames.clear()\n        if self.ack_rounds > 0 and self.frames_since_ack >= self.ACK_EVERY:\n            self.ack_rounds -= 1\n            self.frames_since_ack = 0\n            return b''.join(self.slot_acks)\n        if self.frames:\n            self.frames_since_ack += 1\n            return self.frames.popleft()\n        return None\n\n    # ---------- main loop ----------\n    def general_work(self, input_items, output_items):\n        out = output_items[0]\n        max_out = len(out)\n        now = time.time()   # wall clock: all laptops must be NTP-synced\n\n        if not self._my_turn(now):\n            if self.was_my_turn:\n                # Falling edge: drop unsent data and any half-sent frame.\n                # Queued ACKs are kept for our next slot.\n                self.frames.clear()\n                self.cur.clear()\n                self.was_my_turn = False\n            time.sleep(0.001)\n            return 0   # genuinely silent\n\n        if not self.was_my_turn:\n            self.was_my_turn = True\n            self._on_slot_start()\n            self.slot_t0 = now\n            self.sent = 0\n            with self._state_lock:                    # ACKs collected since our last slot\n                self.slot_acks = list(self.ack_pending)\n                self.ack_pending.clear()\n            self.ack_rounds = self.ACK_REPEATS if self.slot_acks else 0\n            self.frames_since_ack = self.ACK_EVERY   # first ACK copy right after the lead-in\n            self.cur.extend(self.LEADIN)              # lead-in first, then ACKs and data\n\n        # Pace output to real time so the buffers downstream never hold more\n        # than ~lead bytes: air time then ends with the slot.\n        budget = int((now - self.slot_t0) * self.byte_rate) + self.lead - self.sent\n        if budget <= 0:\n            time.sleep(0.001)\n            return 0\n        max_out = min(max_out, budget)\n\n        n = 0\n        loaded = False\n        while n < max_out:\n            if not self.cur:\n                frame = self._next_frame()\n                if frame is None:\n                    if loaded:\n                        break\n                    self._load_and_queue_next_cycle()\n                    loaded = True\n                    continue\n                self.cur.extend(frame)\n            take = min(max_out - n, len(self.cur))\n            out[n:n + take] = np.frombuffer(bytes(self.cur[:take]), dtype=np.uint8)\n     \
+      \       del self.cur[:take]\n            n += take\n\n        self.sent += n\n        return n\n", affinity: '', alias: '', base_id: '10', bcast_max_cycles: '15', chunk_size: '255', comment: '', dest_id: '255', file_path: message_file, guard: '0.1', maxoutbuf: '0', minoutbuf: '0', node_id: node_id, node_slot: '-1', num_nodes: '4', num_slots: '4', slot_duration: '1'}
+  states:
+    _io_cache: ('Live Message Framer', 'blk', [('file_path', "'/home/thisarahettige/Documents/data/message.bin'"), ('chunk_size', '255'), ('node_id', '10'), ('dest_id', '255'), ('node_slot', '-1'), ('num_slots', '4'), ('slot_duration', '1.0'), ('guard', '0.05'), ('base_id', '10'), ('num_nodes', '4'), ('bcast_max_cycles', '15')], [('rx_ack', 'message', 1), ('send_ack', 'message', 1)], [('0', 'byte', 1)], "Live Message Framer (TX) - 4-node TDMA.\n\n    Parameters\n      file_path         file the chat app writes (message.bin)\n      chunk_size        payload bytes per frame, 1..255\n      node_id           this node's ID (A=10, B=11, C=12, D=13)\n      dest_id           FALLBACK destination, only used when the file is not a\n                        chat-app envelope (b'SDRC'...). Normally irrelevant:\n                        the chat app puts the real destination in the file.\n      node_slot         -1 = automatic (node_id - base_id), or 0..num_slots-1\n      num_slots         slots in one TDMA cycle (4)\n      slot_duration     seconds per slot\n      guard             seconds of silence at each end of a slot\n      base_id           lowest node ID in the network (10)\n      num_nodes         nodes in the network (4). A broadcast waits for an ACK\n                        from every one of them except this node.\n      bcast_max_cycles  give up on an un-ACKed broadcast after this many of\n                        our own slots (0 = never give up)\n\n    Only this node's slot ever produces output; outside it the block emits\n    nothing. Needs NTP-synced clocks on all laptops.\n    ", ['base_id', 'bcast_max_cycles', 'chunk_size', 'dest_id', 'file_path', 'guard', 'node_id', 'node_slot', 'num_nodes', 'num_slots', 'slot_duration'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2216, 868.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_2
+  id: epy_block
+  parameters: {_source_code: "import numpy as np\nfrom gnuradio import gr\nimport pmt\nimport time\n\nclass blk(gr.basic_block):\n    \"\"\"Frame Deframer (RX): Reassembles chunked messages. \n    Filters out self-transmissions using Hardware Addressing.\"\"\"\n\n    IDLE, TYPE, SRC, DEST, SEQ, IDX, TOTAL, LEN, PAYLOAD, CRC = range(10)\n\n    def __init__(self, tag_key='packet_len', node_id=10):\n        gr.basic_block.__init__(\n            self,\n            name='Frame Deframer',\n            in_sig=[np.uint8],\n            out_sig=[np.uint8],\n        )\n        self.message_port_register_out(pmt.intern(\"send_ack\"))\n        self.message_port_register_out(pmt.intern(\"rx_ack\"))\n        \n        self.tag_key = tag_key\n        self.node_id = int(node_id)\n        self.state = self.IDLE\n        self.bitbuf = []\n        self.frame_type = 0\n        self.src_id = 0\n        self.dest_id = 0\n        self.seq = 0\n        self.idx = 0\n        self.total = 0\n        self.length = 0\n        self.payload = bytearray()\n        self.out_queue = bytearray()\n        self.chunk_buffer = {} \n        self.last_completed_seq = {}\n        # ADDED: Memory variable to debounce the console print spam\n        self.last_rx_ack_seq = -1\n        # [SLOT] diagnostic: where inside the 4 s TDMA cycle each node's frames arrive\n        self.seen_phase = {}\n        self.last_slot_report = time.time()\n\n    @staticmethod\n    def crc8(data):\n        crc = 0\n        for byte in data:\n            crc ^= byte\n            for _ in range(8):\n                if crc & 0x80:\n                    crc = ((crc << 1) ^ 0x07) & 0xFF\n                else:\n                    crc = (crc << 1) & 0xFF\n        return crc\n\n    def _note_timing(self, src):\n        # A node with ID n may only transmit 0.1..0.9 s into slot (n-10) of the 4 s cycle.\n        # Frames seen outside that window mean that node's clock is off.\n        if not 10 <= src <= 13:\n            return\n        now = time.time()\n        rel = ((now % 4.0) - (src - 10)) % 4.0           # seconds after that node's slot start\n        if rel > 2.0:\n            rel -= 4.0                                    # early arrivals show as negative\n        lo, hi = self.seen_phase.get(src, (rel, rel))\n        self.seen_phase[src] = (min(lo, rel), max(hi, rel))\n        if now - self.last_slot_report >= 10.0:\n            parts = []\n            for s, (a, b) in sorted(self.seen_phase.items()):\n                ok = a > 0.0 and b < 1.05                 # small RX delay allowed\n                parts.append(f\"{s}: {a:+.2f}..{b:+.2f}s{'' if ok else ' <-- CLOCK OFF'}\")\n            print(\"[SLOT] frames seen (expected +0.10..+0.95s): \" + \",  \".join(parts))\n            self.seen_phase = {}\n            self.last_slot_report = now\n\n    def general_work(self, input_items, output_items):\n        in0 = input_items[0]\n        out = output_items[0]\n        nin = len(in0)\n        max_out = len(out)\n\n        tags = self.get_tags_in_window(0, 0, nin, pmt.intern(self.tag_key))\n        tag_offsets = set(int(t.offset) for t in tags)\n        base = int(self.nitems_read(0))\n\n        iidx = 0\n        while iidx < nin:\n            abs_off = base + iidx\n            if self.state == self.IDLE:\n                if abs_off in tag_offsets:\n                    self.state = self.TYPE\n                    self.bitbuf = []\n                    self.payload = bytearray()\n                    continue\n                iidx += 1\n                continue\n\n            bit = int(in0[iidx])\n            iidx += 1\n            self.bitbuf.append(bit)\n\n            if len(self.bitbuf) == 8:\n                byte_val = 0\n                for b in self.bitbuf:\n                    byte_val = (byte_val << 1) | b\n                self.bitbuf = []\n\n                if self.state == self.TYPE:\n                    self.frame_type = byte_val\n                    self.state = self.SRC\n                elif self.state == self.SRC:\n                    self.src_id = byte_val\n                    self.state\
+      \ = self.DEST\n                elif self.state == self.DEST:\n                    self.dest_id = byte_val\n                    self.state = self.SEQ\n                elif self.state == self.SEQ:\n                    self.seq = byte_val\n                    self.state = self.IDX\n                elif self.state == self.IDX:\n                    self.idx = byte_val\n                    self.state = self.TOTAL\n                elif self.state == self.TOTAL:\n                    self.total = byte_val\n                    self.state = self.LEN\n                elif self.state == self.LEN:\n                    self.length = byte_val\n                    self.state = self.PAYLOAD if self.length > 0 else self.CRC\n                elif self.state == self.PAYLOAD:\n                    self.payload.append(byte_val)\n                    if len(self.payload) >= self.length:\n                        self.state = self.CRC\n                elif self.state == self.CRC:\n                    received_crc = byte_val\n                    check_data = bytes([self.frame_type, self.src_id, self.dest_id, self.seq, self.idx, self.total, self.length]) + bytes(self.payload)\n\n                    if self.crc8(check_data) == received_crc:\n                        self._note_timing(self.src_id)\n                        \n                        # --- ADDRESS FILTERING ---\n                        # If this packet is not meant for us (e.g. self-echo), drop it.\n                        if self.src_id == self.node_id or self.dest_id not in (self.node_id, 255):\n                            self.state = self.IDLE\n                            continue\n                            \n                        # --- DATA FRAME PROCESSING ---\n                        if self.frame_type == 0x01:  \n                            key = (self.src_id, self.seq)\n                            if self.last_completed_seq.get(self.src_id) != self.seq:\n                                if key not in self.chunk_buffer:\n                                    # forget only THIS sender's older message; other senders'\n                                    # half-received messages are kept (slots interleave)\n                                    for old in [k for k in self.chunk_buffer if k[0] == self.src_id]:\n                                        del self.chunk_buffer[old]\n                                    self.chunk_buffer[key] = {}\n                                self.chunk_buffer[key][self.idx] = self.payload\n                                \n                                if len(self.chunk_buffer[key]) == self.total:\n                                    full_message = bytearray()\n                                    is_corrupted = False\n                                    \n                                    # --- NEW: Safely attempt assembly ---\n                                    try:\n                                        for i in range(self.total):\n                                            full_message.extend(self.chunk_buffer[key][i])\n                                    except KeyError:\n                                        # Interference corrupted a chunk index. Abort and wait for retransmission.\n                                        is_corrupted = True\n                                        self.chunk_buffer.pop(key, None)\n                                        \n                                    if not is_corrupted:\n                                        self.out_queue.extend(full_message)\n                                        self.last_completed_seq[self.src_id] = self.seq\n                                        self.chunk_buffer.pop(key, None)\n                                        \n                                        self.message_port_pub(pmt.intern(\"send_ack\"), pmt.cons(pmt.from_long(self.src_id), pmt.from_long(self.seq)))\n\n                                        print(\"\\n\" + \"=\"*40)\n                                        print(f\"FILE RECEIVED SUCCESSFULLY (From Node: {self.src_id} | Seq: {self.seq})\")\n      \
+      \                                  try:\n                                            decoded_text = full_message.decode('utf-8', errors='ignore')\n                                            print(f\"MESSAGE: {decoded_text}\")\n                                        except Exception:\n                                            print(\"MESSAGE: [Binary Data / Image]\")\n                                        print(\"=\"*40 + \"\\n\")\n                                    \n                            else:\n                                self.message_port_pub(pmt.intern(\"send_ack\"), pmt.cons(pmt.from_long(self.src_id), pmt.from_long(self.seq)))\n\n                        # --- ACK FRAME PROCESSING ---\n                        elif self.frame_type == 0x02:  \n                            # THE FIX: Debounce print logic stops console spam, but ARQ messages route normally\n                            if self.seq != self.last_rx_ack_seq:\n                                print(f\"[RX] Acknowledgment Received for Seq: {self.seq}. Stopping TX.\")\n                                self.last_rx_ack_seq = self.seq\n                                \n                            self.message_port_pub(pmt.intern(\"rx_ack\"), pmt.cons(pmt.from_long(self.src_id), pmt.from_long(self.seq)))\n\n                    self.state = self.IDLE\n\n        self.consume(0, iidx)\n\n        n_emit = min(max_out, len(self.out_queue))\n        for i in range(n_emit):\n            out[i] = self.out_queue[i]\n        del self.out_queue[:n_emit]\n\n        return n_emit", affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', node_id: node_id, tag_key: '"packet_len"'}
+  states:
+    _io_cache: '(''Frame Deframer'', ''blk'', [(''tag_key'', "''packet_len''"), (''node_id'', ''10'')], [(''0'', ''byte'', 1)], [(''0'', ''byte'', 1), (''rx_ack'', ''message'', 1), (''send_ack'', ''message'', 1)], ''Frame Deframer (RX): Reassembles chunked messages. \n    Filters out self-transmissions using Hardware Addressing.'', [''node_id'', ''tag_key''])'
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2344, 512.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_3
+  id: epy_block
+  parameters: {_source_code: "import numpy as np\nimport pmt\nfrom gnuradio import gr\nimport os\nimport math\nimport time\nimport threading\nfrom collections import deque\n\nBROADCAST_ID = 255\n\n\nclass blk(gr.basic_block):\n    \"\"\"Live Message Framer (TX) - 4-node TDMA.\n\n    Parameters\n      file_path         file the chat app writes (message.bin)\n      chunk_size        payload bytes per frame, 1..255\n      node_id           this node's ID (A=10, B=11, C=12, D=13)\n      dest_id           FALLBACK destination, only used when the file is not a\n                        chat-app envelope (b'SDRC'...). Normally irrelevant:\n                        the chat app puts the real destination in the file.\n      node_slot         -1 = automatic (node_id - base_id), or 0..num_slots-1\n      num_slots         slots in one TDMA cycle (4)\n      slot_duration     seconds per slot\n      guard             seconds of silence at each end of a slot\n      base_id           lowest node ID in the network (10)\n      num_nodes         nodes in the network (4). A broadcast waits for an ACK\n                        from every one of them except this node.\n      bcast_max_cycles  give up on an un-ACKed broadcast after this many of\n                        our own slots (0 = never give up)\n\n    Only this node's slot ever produces output; outside it the block emits\n    nothing. Needs NTP-synced clocks on all laptops.\n    \"\"\"\n\n    PREAMBLE = bytes([83, 89, 78, 67])\n    WARMUP = bytes([0xAA, 0xAA, 0xAA, 0xAA])\n    MAX_ACK_QUEUE = 32\n\n    def __init__(self, file_path='/home/thisarahettige/Documents/data/message.bin',\n                 chunk_size=255, node_id=10, dest_id=255,\n                 node_slot=-1, num_slots=4, slot_duration=1.0, guard=0.05,\n                 base_id=10, num_nodes=4, bcast_max_cycles=15):\n        gr.basic_block.__init__(\n            self,\n            name='Live Message Framer',\n            in_sig=[],\n            out_sig=[np.uint8],\n        )\n        self.message_port_register_in(pmt.intern(\"send_ack\"))\n        self.set_msg_handler(pmt.intern(\"send_ack\"), self.generate_ack_frame)\n\n        self.message_port_register_in(pmt.intern(\"rx_ack\"))\n        self.set_msg_handler(pmt.intern(\"rx_ack\"), self.handle_received_ack)\n\n        self.file_path = file_path\n        self.chunk_size = int(chunk_size)\n        self.node_id = int(node_id)\n        self.dest_id = int(dest_id)\n        self.base_id = int(base_id)\n        self.num_nodes = int(num_nodes)\n        self.num_slots = int(num_slots)\n        self.slot_duration = float(slot_duration)\n        self.guard = float(guard)\n        self.bcast_max_cycles = int(bcast_max_cycles)\n\n        assert 1 <= self.chunk_size <= 255, \"chunk_size must be 1..255 (length field is one byte)\"\n        assert 0 <= self.dest_id <= 255, \"dest_id must be 0..255\"\n        assert self.num_slots >= 1, \"num_slots must be >= 1\"\n        assert 1 <= self.num_nodes <= self.num_slots, \\\n            \"num_nodes cannot exceed num_slots (every node needs its own slot)\"\n        assert self.base_id <= self.node_id < self.base_id + self.num_nodes, \\\n            \"node_id must be within base_id .. base_id+num_nodes-1\"\n        assert 2 * self.guard < self.slot_duration, \"guard too large for slot_duration\"\n\n        node_slot = int(node_slot)\n        if node_slot < 0:\n            node_slot = (self.node_id - self.base_id) % self.num_slots\n        assert 0 <= node_slot < self.num_slots, \"node_slot must be -1 or 0..num_slots-1\"\n        self.node_slot = node_slot\n\n        self.peers = set(range(self.base_id, self.base_id + self.num_nodes)) - {self.node_id}\n\n        # State shared with the message-handler threads (guarded by the lock)\n        self._state_lock = threading.Lock()\n        self.seq_num = os.urandom(1)[0]   # random start: a restarted node is not mistaken for a duplicate\n        self.last_content = None\n        self.last_mtime = 0.0\n        self.is_acked = True              # True = nothing to send (idle)\n        self.cur_dest = self.dest_id\n\
+      \        self.pending_acks = set()\n        self.tx_cycles = 0\n        self.drop_frames = False\n        self.ack_pending = deque()        # whole ACK frames waiting for our slot\n\n        # Touched only by general_work\n        self.cur = bytearray()            # frame currently being emitted\n        self.frames = deque()             # queued data frames\n        self.was_my_turn = False\n\n        print(f\"[TX] Node {self.node_id}: slot {self.node_slot} of {self.num_slots}, \"\n              f\"slot {self.slot_duration:g}s, guard {self.guard:g}s, \"\n              f\"cycle {self.num_slots * self.slot_duration:g}s, peers {sorted(self.peers)}\")\n\n    # ---------- TDD gate ----------\n    def _my_turn(self, now):\n        fp = self.num_slots * self.slot_duration\n        pos = now % fp\n        start = self.node_slot * self.slot_duration + self.guard\n        end = (self.node_slot + 1) * self.slot_duration - self.guard\n        return start <= pos < end\n\n    # ---------- ACK handling ----------\n    @staticmethod\n    def _parse_pair(msg, default_src):\n        # New deframer sends (node, seq); a bare seq is still accepted.\n        if pmt.is_pair(msg):\n            return pmt.to_long(pmt.car(msg)), pmt.to_long(pmt.cdr(msg))\n        return default_src, pmt.to_long(msg)\n\n    def handle_received_ack(self, msg):\n        \"\"\"A peer ACKed something we sent.\"\"\"\n        try:\n            src, ack_seq = self._parse_pair(msg, self.cur_dest)\n            done = False\n            with self._state_lock:\n                if self.is_acked or ack_seq != self.seq_num:\n                    return\n                self.pending_acks.discard(src)\n                if not self.pending_acks:\n                    self.is_acked = True\n                    self.drop_frames = True   # general_work drops stale frames itself\n                    done = True\n            if done:\n                print(f\"[TX] Seq {ack_seq} acknowledged by all required nodes.\")\n        except Exception:\n            pass\n\n    def generate_ack_frame(self, msg):\n        \"\"\"We received a data frame from `ack_dest`: queue an ACK for it.\"\"\"\n        try:\n            ack_dest, ack_seq = self._parse_pair(msg, self.dest_id)\n            header = bytes([0x02, self.node_id, ack_dest, ack_seq, 0, 0, 0])\n            frame = self.WARMUP + self.PREAMBLE + header + bytes([self.crc8(header)])\n            with self._state_lock:\n                if frame not in self.ack_pending:\n                    self.ack_pending.append(frame)\n                while len(self.ack_pending) > self.MAX_ACK_QUEUE:\n                    self.ack_pending.popleft()\n        except Exception:\n            pass\n\n    @staticmethod\n    def crc8(data):\n        crc = 0\n        for byte in data:\n            crc ^= byte\n            for _ in range(8):\n                if crc & 0x80:\n                    crc = ((crc << 1) ^ 0x07) & 0xFF\n                else:\n                    crc = (crc << 1) & 0xFF\n        return crc\n\n    @staticmethod\n    def _dest_from_envelope(content, default):\n        # Chat envelope: b'SDRC'(4) + type(1) + dest(1) + len(4) + payload\n        if len(content) >= 10 and content[:4] == b'SDRC':\n            return content[5]\n        return default\n\n    # ---------- message loading ----------\n    def _load_and_queue_next_cycle(self):\n        try:\n            current_mtime = os.path.getmtime(self.file_path)\n            with open(self.file_path, 'rb') as f:\n                content = f.read(255 * self.chunk_size)\n        except Exception:\n            content = b''\n            current_mtime = 0.0\n\n        new_msg = False\n        with self._state_lock:\n            if content != self.last_content or current_mtime != self.last_mtime:\n                self.last_content = content\n                self.last_mtime = current_mtime\n                if content:\n                    self.seq_num = (self.seq_num + 1) % 256\n                    self.cur_dest = self._dest_from_envelope(content, self.dest_id)\n                    if self.cur_dest == BROADCAST_ID:\n\
+      \                        self.pending_acks = set(self.peers)\n                    else:\n                        self.pending_acks = {self.cur_dest}\n                    self.is_acked = False\n                    self.drop_frames = False\n                    self.tx_cycles = 0\n                    new_msg = True\n                else:\n                    # missing/empty file: nothing to send, just idle\n                    self.pending_acks = set()\n                    self.is_acked = True\n                    self.drop_frames = True\n            idle = self.is_acked\n            seq = self.seq_num\n            dest = self.cur_dest\n\n        if new_msg:\n            kind = \"BROADCAST\" if dest == BROADCAST_ID else f\"to node {dest}\"\n            print(f\"[TX] Loaded new file. Started transmitting Seq: {seq} ({kind})\")\n\n        if idle:\n            self.frames.append(b'\\xAA' * self.chunk_size)   # idle filler keeps the link warm\n            return\n\n        content_len = len(content)\n        total_chunks = max(1, math.ceil(content_len / self.chunk_size))\n        for idx in range(min(total_chunks, 255)):\n            chunk = content[idx * self.chunk_size:(idx + 1) * self.chunk_size]\n            header = bytes([0x01, self.node_id, dest, seq, idx, total_chunks, len(chunk)])\n            crc = self.crc8(header + chunk)\n            self.frames.append(self.WARMUP + self.PREAMBLE + header + chunk + bytes([crc]))\n\n    def _on_slot_start(self):\n        gave_up = None\n        with self._state_lock:\n            if self.is_acked:\n                return\n            self.tx_cycles += 1\n            if (self.cur_dest == BROADCAST_ID and self.bcast_max_cycles > 0\n                    and self.tx_cycles > self.bcast_max_cycles):\n                gave_up = (self.seq_num, sorted(self.pending_acks))\n                self.pending_acks = set()\n                self.is_acked = True\n                self.drop_frames = True\n        if gave_up:\n            print(f\"[TX] Broadcast Seq {gave_up[0]}: giving up, no ACK from nodes {gave_up[1]}\")\n\n    def _next_frame(self):\n        \"\"\"Next whole frame to send: ACKs first, then data. None if nothing queued.\"\"\"\n        with self._state_lock:\n            drop = self.drop_frames\n            self.drop_frames = False\n            ack = self.ack_pending.popleft() if self.ack_pending else None\n        if drop:\n            self.frames.clear()\n        if ack is not None:\n            return ack\n        if self.frames:\n            return self.frames.popleft()\n        return None\n\n    # ---------- main loop ----------\n    def general_work(self, input_items, output_items):\n        out = output_items[0]\n        max_out = len(out)\n        now = time.time()   # wall clock: all laptops must be NTP-synced\n\n        if not self._my_turn(now):\n            if self.was_my_turn:\n                # Falling edge: drop unsent data and any half-sent frame.\n                # Queued ACKs are kept for our next slot.\n                self.frames.clear()\n                self.cur.clear()\n                self.was_my_turn = False\n            time.sleep(0.001)\n            return 0   # genuinely silent\n\n        if not self.was_my_turn:\n            self.was_my_turn = True\n            self._on_slot_start()\n\n        n = 0\n        loaded = False\n        while n < max_out:\n            if not self.cur:\n                frame = self._next_frame()\n                if frame is None:\n                    if loaded:\n                        break\n                    self._load_and_queue_next_cycle()\n                    loaded = True\n                    continue\n                self.cur.extend(frame)\n            take = min(max_out - n, len(self.cur))\n            out[n:n + take] = np.frombuffer(bytes(self.cur[:take]), dtype=np.uint8)\n            del self.cur[:take]\n            n += take\n\n        return n", affinity: '', alias: '', base_id: '', bcast_max_cycles: '', chunk_size: '', comment: '', dest_id: '', file_path: '', guard: '', maxoutbuf: '0', minoutbuf: '0', node_id: '',
+    node_slot: '', num_nodes: '', num_slots: '', slot_duration: ''}
+  states:
+    _io_cache: ('Live Message Framer', 'blk', [('file_path', "'/home/thisarahettige/Documents/data/message.bin'"), ('chunk_size', '255'), ('node_id', '10'), ('dest_id', '255'), ('node_slot', '-1'), ('num_slots', '4'), ('slot_duration', '1.0'), ('guard', '0.05'), ('base_id', '10'), ('num_nodes', '4'), ('bcast_max_cycles', '15')], [('rx_ack', 'message', 1), ('send_ack', 'message', 1)], [('0', 'byte', 1)], "Live Message Framer (TX) - 4-node TDMA.\n\n    Parameters\n      file_path         file the chat app writes (message.bin)\n      chunk_size        payload bytes per frame, 1..255\n      node_id           this node's ID (A=10, B=11, C=12, D=13)\n      dest_id           FALLBACK destination, only used when the file is not a\n                        chat-app envelope (b'SDRC'...). Normally irrelevant:\n                        the chat app puts the real destination in the file.\n      node_slot         -1 = automatic (node_id - base_id), or 0..num_slots-1\n      num_slots         slots in one TDMA cycle (4)\n      slot_duration     seconds per slot\n      guard             seconds of silence at each end of a slot\n      base_id           lowest node ID in the network (10)\n      num_nodes         nodes in the network (4). A broadcast waits for an ACK\n                        from every one of them except this node.\n      bcast_max_cycles  give up on an un-ACKed broadcast after this many of\n                        our own slots (0 = never give up)\n\n    Only this node's slot ever produces output; outside it the block emits\n    nothing. Needs NTP-synced clocks on all laptops.\n    ", ['base_id', 'bcast_max_cycles', 'chunk_size', 'dest_id', 'file_path', 'guard', 'node_id', 'node_slot', 'num_nodes', 'num_slots', 'slot_duration'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1592, 856.0]
+    rotation: 0
+    state: disabled
+- name: hdr_format
+  id: parameter
+  parameters: {alias: '', comment: '', hide: none, label: Header Formatter, short_id: '', type: '', value: 'digital.header_format_default(digital.packet_utils.default_access_code, 0)'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [808, 24.0]
+    rotation: 0
+    state: enabled
+- name: iio_pluto_sink_0
+  id: iio_pluto_sink
+  parameters: {affinity: '', alias: '', attenuation1: '10.0', bandwidth: '750000', buffer_size: '32768', comment: '', cyclic: 'False', filter: '', filter_source: '''Auto''', fpass: '0', frequency: tx_freq, fstop: '0', len_tag_key: '', samplerate: samp_rate, type: fc32, uri: '''ip:192.168.1.10'''}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3112, 876.0]
+    rotation: 0
+    state: enabled
+- name: iio_pluto_source_0
+  id: iio_pluto_source
+  parameters: {affinity: '', alias: '', bandwidth: '750000', bbdc: 'True', buffer_size: '32768', comment: '', filter: '', filter_source: '''Auto''', fpass: '0', frequency: rx_freq, fstop: '0', gain1: '''slow_attack''', len_tag_key: '', manual_gain1: '64', maxoutbuf: '0', minoutbuf: '0', quadrature: 'True', rfdc: 'True', samplerate: samp_rate, type: fc32, uri: '''ip:192.168.1.10'''}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2472, 28.0]
+    rotation: 0
+    state: enabled
+- name: import_0
+  id: import
+  parameters: {alias: '', comment: '', imports: from gnuradio.filter import firdes}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1600, 256.0]
+    rotation: 0
+    state: enabled
+- name: import_2
+  id: import
+  parameters: {alias: '', comment: '', imports: import os}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1696, 256.0]
+    rotation: 0
+    state: enabled
+- name: note_0
+  id: note
+  parameters: {alias: '', comment: 'The CMA equalizer has been
+
+      replaced by a Linear Equalizer
+
+      and an Adaptive Algorithm for
+
+      version 3.9', note: CMA equalizer replaced}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [464, 464.0]
+    rotation: 0
+    state: true
+- name: note_0_0
+  id: note
+  parameters: {alias: '', comment: 'https://wiki.gnuradio.org/index.php?title=Guided_Tutorial_PSK_Demodulation', note: Tutorial url}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [808, 112.0]
+    rotation: 0
+    state: true
+- name: osmosdr_sink_0
+  id: osmosdr_sink
+  parameters: {affinity: '', alias: '', ant0: '', ant1: '', ant10: '', ant11: '', ant12: '', ant13: '', ant14: '', ant15: '', ant16: '', ant17: '', ant18: '', ant19: '', ant2: '', ant20: '', ant21: '', ant22: '', ant23: '', ant24: '', ant25: '', ant26: '', ant27: '', ant28: '', ant29: '', ant3: '', ant30: '', ant31: '', ant4: '', ant5: '', ant6: '', ant7: '', ant8: '', ant9: '', args: bladerf=0, bb_gain0: '20', bb_gain1: '20', bb_gain10: '20', bb_gain11: '20', bb_gain12: '20', bb_gain13: '20', bb_gain14: '20', bb_gain15: '20', bb_gain16: '20', bb_gain17: '20', bb_gain18: '20', bb_gain19: '20', bb_gain2: '20', bb_gain20: '20', bb_gain21: '20', bb_gain22: '20', bb_gain23: '20', bb_gain24: '20', bb_gain25: '20', bb_gain26: '20', bb_gain27: '20', bb_gain28: '20', bb_gain29: '20', bb_gain3: '20', bb_gain30: '20', bb_gain31: '20', bb_gain4: '20', bb_gain5: '20', bb_gain6: '20', bb_gain7: '20', bb_gain8: '20', bb_gain9: '20', bw0: '0', bw1: '0', bw10: '0', bw11: '0', bw12: '0', bw13: '0', bw14: '0', bw15: '0', bw16: '0', bw17: '0', bw18: '0', bw19: '0', bw2: '0', bw20: '0', bw21: '0', bw22: '0', bw23: '0', bw24: '0', bw25: '0', bw26: '0', bw27: '0', bw28: '0', bw29: '0', bw3: '0', bw30: '0', bw31: '0', bw4: '0', bw5: '0', bw6: '0', bw7: '0', bw8: '0', bw9: '0', clock_source0: '', clock_source1: '', clock_source2: '', clock_source3: '', clock_source4: '', clock_source5: '', clock_source6: '', clock_source7: '', comment: '', corr0: '0', corr1: '0', corr10: '0', corr11: '0', corr12: '0', corr13: '0', corr14: '0', corr15: '0', corr16: '0', corr17: '0', corr18: '0', corr19: '0', corr2: '0', corr20: '0', corr21: '0', corr22: '0', corr23: '0', corr24: '0', corr25: '0', corr26: '0', corr27: '0', corr28: '0', corr29: '0', corr3: '0', corr30: '0', corr31: '0', corr4: '0', corr5: '0', corr6: '0', corr7: '0', corr8: '0', corr9: '0', freq0: tx_freq, freq1: 100e6, freq10: 100e6, freq11: 100e6, freq12: 100e6, freq13: 100e6, freq14: 100e6, freq15: 100e6, freq16: 100e6, freq17: 100e6, freq18: 100e6, freq19: 100e6, freq2: 100e6, freq20: 100e6, freq21: 100e6, freq22: 100e6, freq23: 100e6, freq24: 100e6, freq25: 100e6, freq26: 100e6, freq27: 100e6, freq28: 100e6, freq29: 100e6, freq3: 100e6, freq30: 100e6, freq31: 100e6, freq4: 100e6, freq5: 100e6, freq6: 100e6, freq7: 100e6, freq8: 100e6, freq9: 100e6, gain0: '10', gain1: '10', gain10: '10', gain11: '10', gain12: '10', gain13: '10', gain14: '10', gain15: '10', gain16: '10', gain17: '10', gain18: '10', gain19: '10', gain2: '10', gain20: '10', gain21: '10', gain22: '10', gain23: '10', gain24: '10', gain25: '10', gain26: '10', gain27: '10', gain28: '10', gain29: '10', gain3: '10', gain30: '10', gain31: '10', gain4: '10', gain5: '10', gain6: '10', gain7: '10', gain8: '10', gain9: '10', if_gain0: '20', if_gain1: '20', if_gain10: '20', if_gain11: '20', if_gain12: '20', if_gain13: '20', if_gain14: '20', if_gain15: '20', if_gain16: '20', if_gain17: '20', if_gain18: '20', if_gain19: '20', if_gain2: '20', if_gain20: '20', if_gain21: '20', if_gain22: '20', if_gain23: '20', if_gain24: '20', if_gain25: '20', if_gain26: '20', if_gain27: '20', if_gain28: '20', if_gain29: '20', if_gain3: '20', if_gain30: '20', if_gain31: '20', if_gain4: '20', if_gain5: '20', if_gain6: '20', if_gain7: '20', if_gain8: '20', if_gain9: '20', maxoutbuf: '0', minoutbuf: '0', nchan: '1', num_mboards: '1', sample_rate: samp_rate, sync: sync, time_source0: '', time_source1: '', time_source2: '', time_source3: '', time_source4: '', time_source5: '', time_source6: '', time_source7: '', type: fc32}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1616, 636.0]
+    rotation: 0
+    state: disabled
+- name: qtgui_const_sink_x_0
+  id: qtgui_const_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', axislabels: 'True', color1: '"blue"', color10: '"red"', color2: '"red"', color3: '"red"', color4: '"red"', color5: '"red"', color6: '"red"', color7: '"red"', color8: '"red"', color9: '"red"', comment: '', grid: 'False', gui_hint: 'received@0: 0,0,1,1', label1: '', label10: '', label2: '', label3: '', label4: '', label5: '', label6: '', label7: '', label8: '', label9: '', legend: 'True', marker1: '0', marker10: '0', marker2: '0', marker3: '0', marker4: '0', marker5: '0', marker6: '0', marker7: '0', marker8: '0', marker9: '0', name: '""', nconnections: '1', size: '1024', style1: '0', style10: '0', style2: '0', style3: '0', style4: '0', style5: '0', style6: '0', style7: '0', style8: '0', style9: '0', tr_chan: '0', tr_level: '0.0', tr_mode: qtgui.TRIG_MODE_FREE, tr_slope: qtgui.TRIG_SLOPE_POS, tr_tag: '""', type: complex, update_time: '0.10', width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', xmax: '2', xmin: '-2', ymax: '2', ymin: '-2'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3048, 424.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_const_sink_x_0_0
+  id: qtgui_const_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', axislabels: 'True', color1: '"blue"', color10: '"dark blue"', color2: '"red"', color3: '"green"', color4: '"black"', color5: '"cyan"', color6: '"magenta"', color7: '"yellow"', color8: '"dark red"', color9: '"dark green"', comment: '', grid: 'False', gui_hint: received@0, label1: '', label10: '', label2: '', label3: '', label4: '', label5: '', label6: '', label7: '', label8: '', label9: '', legend: 'True', marker1: '0', marker10: '0', marker2: '0', marker3: '0', marker4: '0', marker5: '0', marker6: '0', marker7: '0', marker8: '0', marker9: '0', name: '""', nconnections: '1', size: '1024', style1: '0', style10: '0', style2: '0', style3: '0', style4: '0', style5: '0', style6: '0', style7: '0', style8: '0', style9: '0', tr_chan: '0', tr_level: '0.0', tr_mode: qtgui.TRIG_MODE_FREE, tr_slope: qtgui.TRIG_SLOPE_POS, tr_tag: '""', type: complex, update_time: '0.10', width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', xmax: '2', xmin: '-2', ymax: '2', ymin: '-2'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2504, 848.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', average: '1.0', axislabels: 'True', bw: samp_rate, color1: '"blue"', color10: '"dark blue"', color2: '"red"', color3: '"green"', color4: '"black"', color5: '"cyan"', color6: '"magenta"', color7: '"yellow"', color8: '"dark red"', color9: '"dark green"', comment: Frequency Spectrum of Tx, ctrlpanel: 'False', fc: '0', fftsize: '1024', freqhalf: 'True', grid: 'False', gui_hint: '', label: Relative Gain, label1: '', label10: '''''', label2: '''''', label3: '''''', label4: '''''', label5: '''''', label6: '''''', label7: '''''', label8: '''''', label9: '''''', legend: 'True', maxoutbuf: '0', minoutbuf: '0', name: TX - Spectrum, nconnections: '1', norm_window: 'False', showports: 'False', tr_chan: '0', tr_level: '0.0', tr_mode: qtgui.TRIG_MODE_FREE, tr_tag: '""', type: complex, units: dB, update_time: '0.10', width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', wintype: window.WIN_BLACKMAN_hARRIS, ymax: '10', ymin: '-140'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1640, 512.0]
+    rotation: 0
+    state: disabled
+- name: qtgui_freq_sink_x_0_0
+  id: qtgui_freq_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', average: '1.0', axislabels: 'True', bw: samp_rate, color1: '"blue"', color10: '"dark blue"', color2: '"red"', color3: '"green"', color4: '"black"', color5: '"cyan"', color6: '"magenta"', color7: '"yellow"', color8: '"dark red"', color9: '"dark green"', comment: Frequency Spectrum of Tx, ctrlpanel: 'False', fc: '0', fftsize: '1024', freqhalf: 'True', grid: 'False', gui_hint: '', label: Relative Gain, label1: '', label10: '''''', label2: '''''', label3: '''''', label4: '''''', label5: '''''', label6: '''''', label7: '''''', label8: '''''', label9: '''''', legend: 'True', maxoutbuf: '0', minoutbuf: '0', name: TX - Spectrum, nconnections: '1', norm_window: 'False', showports: 'False', tr_chan: '0', tr_level: '0.0', tr_mode: qtgui.TRIG_MODE_FREE, tr_tag: '""', type: complex, units: dB, update_time: '0.10', width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', wintype: window.WIN_BLACKMAN_hARRIS, ymax: '10', ymin: '-140'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2936, 776.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_1
+  id: qtgui_freq_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', average: '1.0', axislabels: 'True', bw: samp_rate, color1: '"blue"', color10: '"dark blue"', color2: '"red"', color3: '"green"', color4: '"black"', color5: '"cyan"', color6: '"magenta"', color7: '"yellow"', color8: '"dark red"', color9: '"dark green"', comment: '', ctrlpanel: 'False', fc: '0', fftsize: '1024', freqhalf: 'True', grid: 'False', gui_hint: '', label: Relative Gain, label1: '', label10: '''''', label2: '''''', label3: '''''', label4: '''''', label5: '''''', label6: '''''', label7: '''''', label8: '''''', label9: '''''', legend: 'True', maxoutbuf: '0', minoutbuf: '0', name: RX-SPECTRUM, nconnections: '1', norm_window: 'False', showports: 'False', tr_chan: '0', tr_level: '0.0', tr_mode: qtgui.TRIG_MODE_FREE, tr_tag: '""', type: complex, units: dB, update_time: '0.10', width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', wintype: window.WIN_BLACKMAN_hARRIS, ymax: '10', ymin: '-140'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3024, 128.0]
+    rotation: 0
+    state: true
+- name: received
+  id: qtgui_tab_widget
+  parameters: {alias: '', comment: '', gui_hint: '2,0,1,1', label0: Constellation, label1: Symbols, label10: Tab 10, label11: Tab 11, label12: Tab 12, label13: Tab 13, label14: Tab 14, label15: Tab 15, label16: Tab 16, label17: Tab 17, label18: Tab 18, label19: Tab 19, label2: Tab 2, label3: Tab 3, label4: Tab 4, label5: Tab 5, label6: Tab 6, label7: Tab 7, label8: Tab 8, label9: Tab 9, num_tabs: '2'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 872.0]
+    rotation: 0
+    state: enabled
+- name: zeromq_pub_sink_0
+  id: zeromq_pub_sink
+  parameters: {address: 'tcp://127.0.0.1:5555', affinity: '', alias: '', bind: 'True', comment: '', drop_on_hwm: 'True', hwm: '-1', key: '', pass_tags: 'False', timeout: '100', type: complex, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1600, 840.0]
+    rotation: 0
+    state: disabled
+- name: zeromq_pub_sink_0_0
+  id: zeromq_pub_sink
+  parameters: {address: 'tcp://127.0.0.1:5555', affinity: '', alias: '', bind: 'True', comment: '', drop_on_hwm: 'True', hwm: '-1', key: '', pass_tags: 'False', timeout: '100', type: complex, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3080, 1136.0]
+    rotation: 0
+    state: disabled
+- name: zeromq_sub_source_0
+  id: zeromq_sub_source
+  parameters: {address: 'tcp://127.0.0.1:5556', affinity: '', alias: '', bind: 'False', comment: '', hwm: '-1', key: '', maxoutbuf: '0', minoutbuf: '0', pass_tags: 'False', timeout: '100', type: complex, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2424, 264.0]
+    rotation: 0
+    state: disabled
+- name: digital_fll_band_edge_cc_0
+  id: digital_fll_band_edge_cc
+  parameters: {affinity: '', alias: '', comment: 'Coarse frequency correction: removes the
+
+      crystal offset between Plutos
+
+      (changes every slot / every SDR)', filter_size: '44', maxoutbuf: '0', minoutbuf: '0', rolloff: excess_bw, samps_per_sym: sps, type: cc, w: 6.28/400.0}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2640, 120.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_freqmon
+  id: epy_block
+  parameters: {_source_code: "import time\nimport numpy as np\nfrom gnuradio import gr\n\n\nclass blk(gr.sync_block):\n    \"\"\"Frequency Offset Monitor: prints, every few seconds, the carrier offset the FLL measured\n    in the middle of each TDMA slot, i.e. how far each node's Pluto is from this one.\n    Diagnostic only; it does not change the signal.\"\"\"\n\n    def __init__(self, samp_rate=2e6, num_slots=4, slot_duration=1.0, base_id=10, node_id=10, report_every=8.0):\n        gr.sync_block.__init__(self, name='Freq Offset Monitor', in_sig=[np.float32], out_sig=None)\n        self.samp_rate = float(samp_rate)\n        self.num_slots = int(num_slots)\n        self.slot_duration = float(slot_duration)\n        self.base_id = int(base_id)\n        self.node_id = int(node_id)\n        self.report_every = float(report_every)\n        self.acc = {}\n        self.last = time.time()\n\n    def work(self, input_items, output_items):\n        x = input_items[0]\n        now = time.time()\n        pos = now % (self.num_slots * self.slot_duration)\n        slot = int(pos // self.slot_duration)\n        frac = pos - slot * self.slot_duration\n        if 0.35 * self.slot_duration <= frac <= 0.75 * self.slot_duration and len(x):\n            self.acc.setdefault(slot, []).append(float(np.mean(x)))\n        if now - self.last >= self.report_every:\n            parts = []\n            for s in sorted(self.acc):\n                hz = np.median(self.acc[s]) * self.samp_rate / (2 * np.pi)\n                nid = self.base_id + s\n                parts.append(f\"{nid}{'(me)' if nid == self.node_id else ''}: {hz / 1e3:+.1f} kHz\")\n            if parts:\n                print(\"[FREQ] offset seen by node %d -> %s\" % (self.node_id, \",  \".join(parts)))\n            self.acc = {}\n            self.last = now\n        return len(x)\n", affinity: '', alias: '', comment: Prints the carrier offset of every node, base_id: '10', node_id: node_id, num_slots: '4', report_every: '8.0', samp_rate: samp_rate, slot_duration: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2900, 40.0]
+    rotation: 0
+    state: enabled
+    _io_cache: ('Freq Offset Monitor', 'blk', [('samp_rate', '2000000.0'), ('num_slots', '4'), ('slot_duration', '1.0'), ('base_id', '10'), ('node_id', '10'), ('report_every', '8.0')], [('0', 'float', 1)], [], 'Frequency Offset Monitor', ['base_id', 'node_id', 'num_slots', 'report_every', 'samp_rate', 'slot_duration'])
+connections:
+- [blocks_file_source_0, '0', blocks_stream_mux_0, '1']
+- [blocks_file_source_0_0, '0', epy_block_0_0, '0']
+- [blocks_multiply_const_vxx_0, '0', blocks_throttle2_0_0, '0']
+- [blocks_multiply_const_vxx_0, '0', iio_pluto_sink_0, '0']
+- [blocks_multiply_const_vxx_0, '0', qtgui_freq_sink_x_0_0, '0']
+- [blocks_repack_bits_bb_0, '0', epy_block_1, '0']
+- [blocks_stream_mux_0, '0', digital_constellation_modulator_0, '0']
+- [blocks_stream_mux_0_0, '0', digital_constellation_modulator_0_0, '0']
+- [blocks_throttle2_0, '0', zeromq_pub_sink_0, '0']
+- [blocks_throttle2_0_0, '0', zeromq_pub_sink_0_0, '0']
+- [blocks_unpack_k_bits_bb_0, '0', digital_correlate_access_code_tag_xx_0, '0']
+- [blocks_vector_source_x_0, '0', blocks_stream_mux_0, '0']
+- [blocks_vector_source_x_0_0, '0', blocks_stream_mux_0_0, '0']
+- [digital_constellation_decoder_cb_0, '0', digital_diff_decoder_bb_0, '0']
+- [digital_constellation_modulator_0, '0', blocks_throttle2_0, '0']
+- [digital_constellation_modulator_0, '0', osmosdr_sink_0, '0']
+- [digital_constellation_modulator_0, '0', qtgui_freq_sink_x_0, '0']
+- [digital_constellation_modulator_0_0, '0', blocks_multiply_const_vxx_0, '0']
+- [digital_constellation_modulator_0_0, '0', qtgui_const_sink_x_0_0, '0']
+- [digital_correlate_access_code_tag_xx_0, '0', epy_block_0, '0']
+- [digital_correlate_access_code_tag_xx_0, '0', epy_block_2, '0']
+- [digital_costas_loop_cc_0, '0', digital_constellation_decoder_cb_0, '0']
+- [digital_costas_loop_cc_0, '0', qtgui_const_sink_x_0, '0']
+- [digital_diff_decoder_bb_0, '0', digital_map_bb_0, '0']
+- [digital_linear_equalizer_0, '0', digital_costas_loop_cc_0, '0']
+- [digital_map_bb_0, '0', blocks_unpack_k_bits_bb_0, '0']
+- [digital_pfb_clock_sync_xxx_0, '0', digital_linear_equalizer_0, '0']
+- [epy_block_0, '0', blocks_repack_bits_bb_0, '0']
+- [epy_block_0_0, '0', blocks_stream_mux_0_0, '1']
+- [epy_block_1, '0', blocks_file_sink_0, '0']
+- [epy_block_1_0, '0', blocks_stream_mux_0_0, '1']
+- [epy_block_1_0, '0', digital_constellation_modulator_0_0, '0']
+- [epy_block_2, '0', blocks_file_sink_0, '0']
+- [epy_block_2, rx_ack, epy_block_1_0, rx_ack]
+- [epy_block_2, send_ack, epy_block_1_0, send_ack]
+- [iio_pluto_source_0, '0', qtgui_freq_sink_x_1, '0']
+- [osmosdr_sink_0, async_msgs, osmosdr_sink_0, command]
+- [zeromq_sub_source_0, '0', digital_pfb_clock_sync_xxx_0, '0']
+- [zeromq_sub_source_0, '0', qtgui_freq_sink_x_1, '0']
+- [iio_pluto_source_0, '0', digital_fll_band_edge_cc_0, '0']
+- [digital_fll_band_edge_cc_0, '0', digital_pfb_clock_sync_xxx_0, '0']
+- [digital_fll_band_edge_cc_0, '1', epy_block_freqmon, '0']
+metadata: {file_format: 1, grc_version: 3.10.9.2}

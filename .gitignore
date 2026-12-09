@@ -1,0 +1,44 @@
+# Ignore live transmission text files
+message.txt
+received_message*.txt
+
+# Ignore GNU Radio auto-generated Python scripts and cache
+mpsk_stage6*.py
+__pycache__/
+*.pyc
+.grc_gnuradio/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Editors
+.vscode/
+.idea/
+*~
+
+# Files the system creates while it runs: different on every laptop, never share them
+**/received.bin
+**/message.bin
+**/message.bin.tmp
+**/tx_status.txt
+**/node_identity.txt
+**/history_*.jsonl
+**/last_node.txt
+**/node_names.json
+**/key.txt
+**/mic.txt
+sdr_downloads_*/
+sdr_sent_*/
+
+# Raw radio captures can be huge (GitHub blocks files above 100 MB)
+*.cfile
+*.iq
+*.raw
+
+# The zip packages are attached to GitHub Releases instead of being committed.
+# Delete this line if you do want the zips inside the repository.
+*.zip
+
+# chat app media: test photos and voice notes
+**/media/
