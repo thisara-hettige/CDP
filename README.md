@@ -4,7 +4,7 @@ Two to four laptops, each with an ANTSDR E200, talk to each other over the air.
 The radio side is a GNU Radio QPSK link with its own framing, CRC and acknowledgements.
 On top of it runs a small desktop chat app that sends text, pictures, audio, video and voice notes.
 
-> University project: EN2130 Communication Design Project. 
+> Project: EN2130 Communication Design Project. 
 
 ## What it does
 
