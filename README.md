@@ -1,4 +1,4 @@
-# Zygen: a 4-node SDR chat network
+# Multinode SDR chat network
 
 Two to four laptops, each with an ANTSDR E200, talk to each other over the air.
 The radio side is a GNU Radio QPSK link with its own framing, CRC and acknowledgements.
