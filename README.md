@@ -20,10 +20,81 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 ## Screenshots
 
 ### Group Chat with Voice Notes & Media Transfer
-![SDR Chat Group Demo](docs/demo_chat_1.jpeg)
+![SDR Chat Group Demo](docs/demo_chat_1.jpg)
 
 ### Over-the-Air Image & Flowgraph Sharing
 ![SDR Chat Media Sharing](docs/demo_chat_2.jpg)
+
+## How It Works
+
+### End-to-End Architecture (Sender ↔ SDR ↔ Receiver)
+
+```mermaid
+flowchart LR
+    subgraph TX["Node C (12) — Sender"]
+        direction TB
+        TX_APP["Chat App (Python, PyQt6)"]
+        TX_IPC["message.bin / tx_status.txt"]
+        TX_GR["GNU Radio Flow Graph (Framer + Modulator / Demodulator + Deframer)"]
+        TX_SDR["ANTSDR E200 / PlutoSDR (432 MHz)"]
+        TX_APP -->|"Writes payload"| TX_IPC
+        TX_IPC -->|"Reads message"| TX_GR
+        TX_GR -->|"Updates ACK status"| TX_IPC
+        TX_IPC -->|"Delivery ticks"| TX_APP
+        TX_GR --> TX_SDR
+    end
+
+    subgraph RX["Node A (10) — Receiver"]
+        direction TB
+        RX_APP["Chat App (Python, PyQt6)"]
+        RX_IPC["received.bin"]
+        RX_GR["GNU Radio Flow Graph (Demodulator + Deframer)"]
+        RX_SDR["ANTSDR E200 / PlutoSDR (432 MHz)"]
+        RX_SDR --> RX_GR
+        RX_GR -->|"Writes verified bytes"| RX_IPC
+        RX_IPC -->|"Decrypts & displays"| RX_APP
+    end
+
+    TX_SDR -->|"Data Frames (DQPSK 1 Mbit/s)"| RX_SDR
+    RX_SDR -->|"ACK Frames"| TX_SDR
+```
+
+### 4-Second NTP-Synchronized TDMA Cycle
+
+```mermaid
+flowchart LR
+    S0["Slot 0: Node A (0.1s - 0.9s) | 0.1s guard edges"]
+    S1["Slot 1: Node B (1.1s - 1.9s) | 0.1s guard edges"]
+    S2["Slot 2: Node C (2.1s - 2.9s) | 0.1s guard edges"]
+    S3["Slot 3: Node D (3.1s - 3.9s) | 0.1s guard edges"]
+    CFG["Active Duty Cycle: 0.8 s/slot (20%) | Slot Capacity: 100,000 Bytes/slot | 432 MHz TDD"]
+
+    S0 --> S1 --> S2 --> S3 --> CFG
+```
+
+### Slot Burst Layout & Radio Frame Format
+
+```mermaid
+flowchart TB
+    subgraph BURST["0.8s Transmit Window Sequence (Paced at 125,000 Bytes/s)"]
+        direction LR
+        B1["16 ms Lead-In (2048B PRBS Lock)"]
+        B2["ACK Group (ACKs + 0x03 Ping)"]
+        B3["8 Data Frames (Up to 255B Payload Each)"]
+        B4["ACK Group (Repeats Every 8 Frames)"]
+        B1 --> B2 --> B3 --> B4
+    end
+
+    subgraph FRAME["Radio Layer Frame Format"]
+        direction LR
+        F1["4B Warmup"]
+        F2["4B 'SYNC' Tag"]
+        F3["7-Byte Header (TYPE | SRC | DEST | SEQ | IDX | TOT | LEN)"]
+        F4["Encrypted SDRC Chunk (0-255 Bytes)"]
+        F5["1B CRC-8"]
+        F1 --> F2 --> F3 --> F4 --> F5
+    end
+```
 
 ## System Architecture & Functional Blocks
 
