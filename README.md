@@ -12,15 +12,15 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 
 | Name | Index Number |
 | ----- | ----- |
-| KOTHALAWALA D.H. | 240356K |
 | HETTIARACHCHI N.L.L. | 240229B |
 | HETTIGE D.H.T.D. | 240232D |
+| KOTHALAWALA D.H. | 240356K |
 | WICKRAMARACHCHI D.M | 240707N |
 
 ## Screenshots
 
 ### Group Chat with Voice Notes & Media Transfer
-![SDR Chat Group Demo](docs/demo_chat_1.jpg)
+![SDR Chat Group Demo](docs/demo_chat_1.jpeg)
 
 ### Over-the-Air Image & Flowgraph Sharing
 ![SDR Chat Media Sharing](docs/demo_chat_2.jpg)
