@@ -59,7 +59,7 @@ flowchart LR
     RX_SDR -->|"ACK Frames"| TX_SDR
 ```
 
-### 4-Second NTP-Synchronized TDMA Cycle
+### 4-Second Synchronized TDMA Cycle
 
 ```mermaid
 flowchart LR
