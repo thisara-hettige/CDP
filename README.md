@@ -20,7 +20,7 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 ## Screenshots
 
 ### Group Chat with Voice Notes & Media Transfer
-![SDR Chat Group Demo](docs/demo_chat_1.jpg)
+![SDR Chat Group Demo](docs/demo_chat_1.jpeg)
 
 ### Over-the-Air Image & Flowgraph Sharing
 ![SDR Chat Media Sharing](docs/demo_chat_2.jpg)
