@@ -12,9 +12,9 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 
 | Name | Index Number |
 | ----- | ----- |
-| KOTHALAWALA D.H. | 240356K |
 | HETTIARACHCHI N.L.L. | 240229B |
 | HETTIGE D.H.T.D. | 240232D |
+| KOTHALAWALA D.H. | 240356K |
 | WICKRAMARACHCHI D.M | 240707N |
 
 ## Screenshots
