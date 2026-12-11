@@ -1,3 +1,5 @@
+
+
 # Multinode SDR Chat Network (EN2130 Communication Design Project)
 
 A 4-node wireless communication and desktop chat system built in **GNU Radio** and **PyQt6**, enabling 2 to 4 laptops equipped with **ANTSDR E200** (AD9361) software-defined radios to exchange encrypted text, images, audio, video, and voice notes over the air without internet or cellular infrastructure.
@@ -8,12 +10,20 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 
 ## Team Members
 
-| Name | Index Number | 
-| ----- | ----- | 
-| KOTHALAWALA D.H. | 240356K | 
-| HETTIARACHCHI N.L.L. | 240229B | 
-| HETTIGE D.H.T.D. | 240232D | 
-| WICKRAMARACHCHI D.M | 240707N | 
+| Name | Index Number |
+| ----- | ----- |
+| KOTHALAWALA D.H. | 240356K |
+| HETTIARACHCHI N.L.L. | 240229B |
+| HETTIGE D.H.T.D. | 240232D |
+| WICKRAMARACHCHI D.M | 240707N |
+
+## Screenshots
+
+### Dark Theme (Broadcast Group Chat)
+
+
+### Light Theme
+
 
 ## System Architecture & Features
 
@@ -39,7 +49,7 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 
 * **Rich Media Support & Automatic Compression:**
 
-  * **Images:** EXIF-rotated, resized (max 800 px), and JPEG-compressed to fit within \~60 KB.
+  * **Images:** EXIF-rotated, resized (max 800 px), and JPEG-compressed to fit within ~60 KB.
 
   * **Voice Notes:** Recorded in-app and encoded as **8 kHz mono µ-law WAV** (`ffmpeg`, no external Codec2 binary required) with high-pass/low-pass filtering, noise reduction, and dynamic normalization.
 
@@ -55,13 +65,13 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 
 ## Node IDs
 
-| Node ID | Device Name | 
-| ----- | ----- | 
-| 10 | A | 
-| 11 | B | 
-| 12 | C | 
-| 13 | D | 
-| 255 | Broadcast (All Nodes) | 
+| Node ID | Device Name |
+| ----- | ----- |
+| 10 | A |
+| 11 | B |
+| 12 | C |
+| 13 | D |
+| 255 | Broadcast (All Nodes) |
 
 ## Requirements
 
@@ -95,26 +105,25 @@ Perform these steps on each laptop:
 
 8. Launch the chat application from a terminal:
 
-   ```
+   ```bash
    chmod +x start_node.sh
    ./start_node.sh
-   
    ```
 
 9. Select the node letter (`A`, `B`, `C`, or `D`) matching the Node ID configured in `Final.grc`.
 
 ## Repository Layout
 
-| Path | Description | 
-| ----- | ----- | 
-| `zygen_1.1/data/` | Final integrated system: `Final.grc`, `chat_app.py`, and `start_node.sh` | 
-| `simplex/` | One-way link prototypes and early development versions | 
-| `duplex/` | Two-way link and TDMA/ARQ development versions | 
-| `simulation/` | Loopback simulations without physical SDR hardware | 
-| `chatapp/` | Iterative development versions of the PyQt6 chat interface | 
-| `samples/` | Sample test images, audio, and video files | 
-| `Presentation.pdf` | Project presentation slides | 
-| `README.md` | Project documentation | 
+| Path | Description |
+| ----- | ----- |
+| `zygen_1.1/data/` | Final integrated system: `Final.grc`, `chat_app.py`, and `start_node.sh` |
+| `simplex/` | One-way link prototypes and early development versions |
+| `duplex/` | Two-way link and TDMA/ARQ development versions |
+| `simulation/` | Loopback simulations without physical SDR hardware |
+| `chatapp/` | Iterative development versions of the PyQt6 chat interface |
+| `samples/` | Sample test images, audio, and video files |
+| `docs/` | [Project presentation](https://www.google.com/search?q=docs%2FPresentation.pdf), documentation banner (`sdr_banner.jpg`), and UI screenshots (`ui_dark.png`, `ui_light.png`) |
+| `README.md` | Project documentation |
 
 Older packages (`zygen_1.0`, `zygen_1.1(final)`) are available on the **GitHub Releases** page.
 
