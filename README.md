@@ -122,7 +122,7 @@ Perform these steps on each laptop:
 | `simulation/` | Loopback simulations without physical SDR hardware |
 | `chatapp/` | Iterative development versions of the PyQt6 chat interface |
 | `samples/` | Sample test images, audio, and video files |
-| `docs/` | [Project presentation](https://www.google.com/search?q=docs%2FPresentation.pdf), documentation banner (`sdr_banner.jpg`), and UI screenshots (`ui_dark.png`, `ui_light.png`) |
+| `docs/` | [Project presentation](https://www.google.com/search?q=docs%2FPresentation.pdf), documentation banner (`banner.jpeg`), and UI screenshots (`ui_dark.png`, `ui_light.png`) |
 | `README.md` | Project documentation |
 
 Older packages (`zygen_1.0`, `zygen_1.1(final)`) are available on the **GitHub Releases** page.
