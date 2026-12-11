@@ -19,11 +19,11 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 
 ## Screenshots
 
-### Dark Theme (Broadcast Group Chat)
-![SDR Chat Dark Theme](docs/ui_dark.png)
+### Group Chat with Voice Notes & Media Transfer
+![SDR Chat Group Demo](docs/demo_chat_1.jpg)
 
-### Light Theme
-![SDR Chat Light Theme](docs/ui_light.png)
+### Over-the-Air Image & Flowgraph Sharing
+![SDR Chat Media Sharing](docs/demo_chat_2.jpg)
 
 ## System Architecture & Features
 
@@ -99,7 +99,7 @@ Perform these steps on each laptop:
 | `simulation/` | Loopback simulations without physical SDR hardware |
 | `chatapp/` | Iterative development versions of the PyQt6 chat interface |
 | `samples/` | Sample test images, audio, and video files |
-| `docs/` | [Project presentation](docs/Presentation.pdf), documentation banner (`banner.jpeg`), and UI screenshots (`ui_dark.png`, `ui_light.png`) |
+| `docs/` | [Project presentation](docs/Presentation.pdf), documentation banner (`banner.jpeg`), and UI screenshots (`demo_chat_1.jpg`, `demo_chat_2.jpg`) |
 | `README.md` | Project documentation |
 
 Older packages (`zygen_1.0`, `zygen_1.1(final)`) are available on the **GitHub Releases** page.
