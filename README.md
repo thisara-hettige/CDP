@@ -1,72 +1,129 @@
-# Multinode SDR chat network
+# Multinode SDR Chat Network (EN2130 Communication Design Project)
 
-Two to four laptops, each with an ANTSDR E200, talk to each other over the air.
-The radio side is a GNU Radio QPSK link with its own framing, CRC and acknowledgements.
-On top of it runs a small desktop chat app that sends text, pictures, audio, video and voice notes.
+A 4-node wireless communication and desktop chat system built in **GNU Radio** and **PyQt6**, enabling 2 to 4 laptops equipped with **ANTSDR E200** (AD9361) software-defined radios to exchange encrypted text, images, audio, video, and voice notes over the air without internet or cellular infrastructure.
 
-> Project: EN2130 Communication Design Project. 
+> **Module:** EN2130 Communication Design Project
+>
+> **Institution:** Department of Electronic and Telecommunication Engineering, University of Moratuwa
 
-## What it does
+## Team Members
 
-- Differential QPSK over the air on 432 MHz (2 Msps, 4 samples per symbol; the exact values are in `Final.grc`)
-- Four nodes share one frequency by taking turns (TDMA, 4 slots of 1 s). Every laptop must have a synchronised clock
-- Own data link layer: frame header with addressing, sequence numbers, CRC-8, chunking of long messages, ACK based delivery, duplicate removal
-- Unicast to one node or broadcast to everyone, up to 65,025 bytes per message
-- Chat app (PyQt6): text, pictures, audio, video and voice notes. Media is compressed to fit the link (pictures to about 60 KB JPEG, voice notes with Codec2)
+| Name | Index Number | 
+| ----- | ----- | 
+| KOTHALAWALA D.H. | 240356K | 
+| HETTIARACHCHI N.L.L. | 240229B | 
+| HETTIGE D.H.T.D. | 240232D | 
+| WICKRAMARACHCHI D.M | 240707N | 
+
+## System Architecture & Features
+
+### Physical & Data Link Layer (GNU Radio)
+
+* **Modulation & RF:** Differential QPSK over the air at **432 MHz** (2 Msps, 4 samples per symbol; exact parameters configured in `Final.grc`).
+
+* **Channel Access (TDMA):** 4 nodes share a single frequency using 4 time-division slots of 1 second each. All participating laptops must have synchronized system clocks.
+
+* **Custom Framing & ARQ:** Custom Python framing/deframing blocks implementing addressing, sequence numbers, CRC-8 error detection, message chunking, Stop-and-Wait ACK-based delivery, and duplicate suppression.
+
+* **Addressing:** Supports both **unicast** (to a specific node) and **broadcast** (to all active nodes), with a single-frame payload limit of **65,025 bytes** (`255 × 255`).
+
+### Security & Transport (`chat_app.py`)
+
+* **Authenticated Encryption:** Payloads are encrypted using **HMAC-SHA256 in counter mode** with a random 12-byte nonce per message, and protected by an **8-byte HMAC-SHA256 signature** over the 11-byte `SDRC` binary envelope.
+
+* **Shared Group Key:** Configured via `~/Documents/data/key.txt` (falls back to a built-in default key if absent). A 4-character **key fingerprint** is displayed in the window title and chat header so all nodes can verify they share the same key.
+
+* **Multi-Part Large File Transfer:** Files exceeding one radio frame are automatically split into up to **50 parts** (60,000 bytes/part, up to **3 MB** total) and reassembled on the receiver with a live progress bar. Standard text messages can interleave between file parts.
+
+### Desktop Chat Application (PyQt6)
+
+* **Rich Media Support & Automatic Compression:**
+
+  * **Images:** EXIF-rotated, resized (max 800 px), and JPEG-compressed to fit within \~60 KB.
+
+  * **Voice Notes:** Recorded in-app and encoded as **8 kHz mono µ-law WAV** (`ffmpeg`, no external Codec2 binary required) with high-pass/low-pass filtering, noise reduction, and dynamic normalization.
+
+  * **Audio Clips:** Compressed to mono **Opus** (with AAC fallback), trimmed to 180 s max.
+
+  * **Video Clips:** Transcoded to 144p H.264/AAC MP4 at 10 fps, trimmed to 30 s max.
+
+* **Modern-Inspired UI:** Dark and Light themes, customizable chat wallpaper, per-node color-coded avatars, contact renaming, unread message badges, persistent chat history (`history_<node>.jsonl`), and organized sent/received media folders.
+
+* **Delivery Status Ticks:** `🕓` Queued → `✓` Picked up by radio → `✓✓` Delivered (ACKed) → `✗` Failed (double-click to resend).
+
+* **Hardware & Node Guards:** Detects whether the GNU Radio flowgraph is running (`node_identity.txt`, `tx_status.txt`) and warns if the running flowgraph's node ID does not match the chat app's selected node.
 
 ## Node IDs
 
-| Node ID | Device name |
-|---------|-------------|
-| 10      | A           |
-| 11      | B           |
-| 12      | C           |
-| 13      | D           |
+| Node ID | Device Name | 
+| ----- | ----- | 
+| 10 | A | 
+| 11 | B | 
+| 12 | C | 
+| 13 | D | 
+| 255 | Broadcast (All Nodes) | 
 
 ## Requirements
 
-- Ubuntu with GNU Radio 3.10.x and the gr-iio blocks (developed on 3.10.9.2)
-- 2, 3 or 4 ANTSDR E200 (or other AD9361 based radios reachable from GNU Radio)
-- Python 3 with `PyQt6` and `pillow` (`pip install PyQt6 pillow`)
-- `ffmpeg` and `codec2` for compression and voice notes (`sudo apt install ffmpeg codec2`)
-- Working time sync on every laptop (`start_node.sh` switches it on and waits for it)
+* **OS:** Ubuntu Linux (developed and tested on GNU Radio 3.10.9.2 with `gr-iio` blocks)
 
-## Setup
+* **Hardware:** 2 to 4 **ANTSDR E200** (or compatible AD9361-based SDRs reachable from GNU Radio)
 
-Do this on every laptop.
+* **Python 3 Packages:** `PyQt6`, `pillow` (`pip install PyQt6 pillow`)
 
-1. Extract `zygen_1.1(final)` into your Documents folder, for example `/home/username/Documents`.
-2. Cut the `data` folder inside it and paste it into the same Documents folder, so you have `/home/username/Documents/data`.
-3. Open `Final.grc` in GNU Radio Companion.
-4. Set the node ID of this laptop (table above) and change the path of the File Sink to `/home/username/Documents/data/received.bin`.
-5. Find `chat_app.py` and `start_node.sh` inside `data` and copy them to your home folder.
-6. Connect the ANTSDR and run the flowgraph (works with 2, 3 or 4 devices).
-7. In a terminal in the home folder:
-   ```bash
+* **System Tools:** `ffmpeg` (for voice notes, audio, and video compression: `sudo apt install ffmpeg`)
+
+* **Time Sync:** Working NTP/clock synchronization on every laptop (`start_node.sh` enables and waits for time sync)
+
+## Setup & Usage
+
+Perform these steps on each laptop:
+
+1. Extract the release package (`zygen_1.1(final)`) into your `~/Documents` folder.
+
+2. Move the `data` folder so it sits directly at `~/Documents/data`.
+
+3. Open `Final.grc` in **GNU Radio Companion**.
+
+4. Set the **Node ID** for this laptop (see table above) and verify the **File Sink** path points to `~/Documents/data/received.bin`.
+
+5. Copy `chat_app.py` and `start_node.sh` from `data` to your home directory (or run them directly from there).
+
+6. Optional: Create `~/Documents/data/key.txt` with a shared secret phrase (identical on all laptops) for private encrypted chats.
+
+7. Connect the ANTSDR E200 and **start the flowgraph** in GNU Radio Companion.
+
+8. Launch the chat application from a terminal:
+
+   ```
    chmod +x start_node.sh
    ./start_node.sh
+   
    ```
-8. Pick the device name that matches the node ID you used in the flowgraph. The chat app opens.
 
-## Repository layout
+9. Select the node letter (`A`, `B`, `C`, or `D`) matching the Node ID configured in `Final.grc`.
 
-Edit this list so it matches what is really in each folder.
+## Repository Layout
 
-| Folder | Content |
-|--------|---------|
-| `zygen_1.1/` | The final system: `data/` with `chat_app.py` , `start_node.sh` and `Final.grc`|
-| `simplex/`   | One-way link, the first working and development versions |
-| `duplex/`    | Two-way link development versions|
-| `simulation/`| Loopback simulations without radios |
-| `chatapp/`   | Development versions of the chat app |
-| `samples/`   | Test pictures, audio and video |
+| Path | Description | 
+| ----- | ----- | 
+| `zygen_1.1/data/` | Final integrated system: `Final.grc`, `chat_app.py`, and `start_node.sh` | 
+| `simplex/` | One-way link prototypes and early development versions | 
+| `duplex/` | Two-way link and TDMA/ARQ development versions | 
+| `simulation/` | Loopback simulations without physical SDR hardware | 
+| `chatapp/` | Iterative development versions of the PyQt6 chat interface | 
+| `samples/` | Sample test images, audio, and video files | 
+| `Presentation.pdf` | Project presentation slides | 
+| `README.md` | Project documentation | 
 
-Older packages (`zygen_1.0`, `zygen_1.1(final)`) are attached to the GitHub Releases page as zip files.
+Older packages (`zygen_1.0`, `zygen_1.1(final)`) are available on the **GitHub Releases** page.
 
 ## Troubleshooting
 
-- **Some nodes cannot hear each other:** the node ID in the flowgraph must match the letter you pick in the chat app, and every node needs its own ID. Make sure the clocks are synchronised, because the TDMA slots depend on them.
-- **Voice notes or video do not work:** check that `ffmpeg`, `c2enc` and `c2dec` are installed.
-- **Messages never arrive:** check the File Sink path (`received.bin`) and that the flowgraph is running before the chat app starts.
+* **Nodes cannot hear each other:** Verify that the Node ID in `Final.grc` matches the letter selected in `chat_app.py`, every laptop has a unique Node ID, and system clocks are synchronized for TDMA slot alignment.
 
+* **Messages rejected (wrong signature warning):** Ensure all nodes have the exact same `~/Documents/data/key.txt` (compare the 4-character key fingerprint `🔑` in the window title).
 
+* **Voice notes, audio, or video fail to send:** Confirm `ffmpeg` is installed (`which ffmpeg`) and that `pillow` is installed for images.
+
+* **Messages never arrive:** Check that the GNU Radio File Sink writes to `~/Documents/data/received.bin` and that the flowgraph is running before sending.
