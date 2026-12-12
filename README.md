@@ -30,7 +30,7 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 ### End-to-End Architecture (Sender ↔ SDR ↔ Receiver)
 
 ```mermaid
-flowchart TD
+flowchart LR
     subgraph TX["Node C (12) — Sender"]
         direction TB
         TX_APP["Chat App (Python, PyQt6)"]
