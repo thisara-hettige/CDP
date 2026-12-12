@@ -104,8 +104,8 @@ flowchart TB
 3. **GNU Radio RX (`PlutoSDR Source` → Recovery Chain → `Frame Deframer`):** Recovers carrier, timing, multipath ISI, and phase, validates CRC-8, votes on multi-chunk frames, sends ACKs back over the air, and writes verified payloads to `~/Documents/data/received.bin`.
 4. **Desktop App Receiver:** Reads `received.bin`, verifies the 8-byte HMAC-SHA256 tag, decrypts the payload, reassembles multi-part files, and displays the message in the chat UI.
 
-### 2. 4-Second NTP-Synchronized TDMA Cycle & Frame Anatomy
-- **TDMA Scheduling:** 4 nodes share **432 MHz TDD** using 1-second time slots synchronized via NTP:
+### 2. 4-Second Synchronized TDMA Cycle & Frame Anatomy
+- **TDMA Scheduling:** 4 nodes share **432 MHz TDD** using 1-second time slots synchronized via internal clocks(as well as NTP):
   - **Slot 0 (Node A):** `0.1 s – 0.9 s` | **Slot 1 (Node B):** `1.1 s – 1.9 s`
   - **Slot 2 (Node C):** `2.1 s – 2.9 s` | **Slot 3 (Node D):** `3.1 s – 3.9 s`
   - Each slot uses **0.1 s guard edges** (`0.8 s` active transmit window, 20% duty cycle) with **100,000 bytes/slot** capacity paced at 125,000 bytes/s.
@@ -162,7 +162,7 @@ flowchart TB
 - **Hardware:** 2 to 4 **ANTSDR E200 / PlutoSDR** (AD9361-based SDRs reachable from GNU Radio)
 - **Python 3 Packages:** `PyQt6`, `pillow` (`pip install PyQt6 pillow`)
 - **System Tools:** `ffmpeg` (for voice notes, audio, and video compression: `sudo apt install ffmpeg`)
-- **Time Sync:** Working NTP/clock synchronization on every laptop (`start_node.sh` enables and waits for time sync)
+- **Time Sync:** Working clock synchronization on every laptop (`start_node.sh` enables and waits for time sync)
 
 ## Setup & Usage
 
