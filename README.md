@@ -30,7 +30,7 @@ A 4-node wireless communication and desktop chat system built in **GNU Radio** a
 ### End-to-End Architecture (Sender ↔ SDR ↔ Receiver)
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph TX["Node C (12) — Sender"]
         direction TB
         TX_APP["Chat App (Python, PyQt6)"]
@@ -105,7 +105,7 @@ flowchart TB
 4. **Desktop App Receiver:** Reads `received.bin`, verifies the 8-byte HMAC-SHA256 tag, decrypts the payload, reassembles multi-part files, and displays the message in the chat UI.
 
 ### 2. 4-Second Synchronized TDMA Cycle & Frame Anatomy
-- **TDMA Scheduling:** 4 nodes share **432 MHz TDD** using 1-second time slots synchronized via internal clocks(as well as NTP):
+- **TDMA Scheduling:** 4 nodes share **432 MHz TDD** using 1-second time slots synchronized via internal clocks (as well as NTP):
   - **Slot 0 (Node A):** `0.1 s – 0.9 s` | **Slot 1 (Node B):** `1.1 s – 1.9 s`
   - **Slot 2 (Node C):** `2.1 s – 2.9 s` | **Slot 3 (Node D):** `3.1 s – 3.9 s`
   - Each slot uses **0.1 s guard edges** (`0.8 s` active transmit window, 20% duty cycle) with **100,000 bytes/slot** capacity paced at 125,000 bytes/s.
